@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | StartiqosAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&amp;family=Outfit:wght@200;300;400;500;600&amp;family=Orbitron:wght@600;700;900&amp;display=swap" rel="stylesheet" />
+  <style>
+    /* ═══ TOKENS ═══ */
+    :root {
+      --ink:#04040a; --ink-2:#08080f; --card:#0f0f1c; --card-2:#0c0c16;
+      --rose:#ff2d6b; --rose-fade:rgba(255,45,107,.08); --rose-border:rgba(255,45,107,.18); --rose-glow:rgba(255,45,107,.22);
+      --white:#ffffff; --silver:#a8a8b8; --dim:#5a5a72;
+      --mist:rgba(255,255,255,.06); --mist-line:rgba(255,255,255,.06);
+      --font-display:'Playfair Display',Georgia,serif; --font-mono:'Orbitron',monospace; --font-body:'Outfit',sans-serif;
+      --max-width:1320px; --nav-height:72px; --gutter:clamp(16px,4vw,56px);
+      --ease-out:cubic-bezier(.16,1,.3,1); --trans-fast:.2s var(--ease-out); --trans-base:.35s var(--ease-out);
+      --z-nav:1000;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{background:var(--ink);color:var(--white);font-family:var(--font-body);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;cursor:default;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    button{background:none;border:none;cursor:pointer;font-family:var(--font-body);}
+
+    /* ─── BACKGROUND ─── */
+    .page-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--ink);}
+    .page-bg::before{content:'';position:absolute;top:-10%;left:-5%;width:60%;height:60%;background:radial-gradient(ellipse at 25% 20%,rgba(255,45,107,.09) 0%,transparent 65%);}
+    .page-bg::after{content:'';position:absolute;bottom:-10%;right:-5%;width:55%;height:55%;background:radial-gradient(ellipse at 75% 80%,rgba(100,30,200,.06) 0%,transparent 60%);}
+    .page-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.016) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.016) 1px,transparent 1px);background-size:80px 80px;}
+    .page-beams{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 2px 400px at 30% 50%,rgba(255,45,107,.06) 0%,transparent 100%),radial-gradient(ellipse 2px 350px at 70% 40%,rgba(255,45,107,.04) 0%,transparent 100%);}
+
+    /* ─── NAVBAR ─── */
+    #main-nav{position:fixed;top:0;left:0;right:0;height:var(--nav-height);display:flex;align-items:center;justify-content:space-between;padding:0 var(--gutter);z-index:var(--z-nav);background:rgba(4,4,10,.88);border-bottom:1px solid var(--mist-line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);}
+    .nav-logo{display:flex;align-items:baseline;gap:0;}
+    .nav-logo-text{font-family:var(--font-mono);font-size:1.05rem;font-weight:700;color:var(--white);letter-spacing:.06em;}
+    .nav-logo-dot{font-family:var(--font-mono);font-size:1.05rem;color:var(--rose);}
+    .nav-logo-ai{font-family:var(--font-mono);font-size:1.05rem;color:var(--rose);font-weight:700;letter-spacing:.04em;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-links>li{position:relative;}
+    .nav-links>li>a,.nav-links>li>span{font-family:var(--font-body);font-size:.72rem;font-weight:300;color:rgba(255,255,255,.72);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;position:relative;transition:color .18s var(--ease-out);}
+    .nav-links>li>a::after,.nav-links>li>span::after{content:'';position:absolute;bottom:0;left:10px;right:10px;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease-out);}
+    .nav-links>li>a:hover,.nav-links>li>span:hover,.nav-links>li>a.active,.nav-links>li>span.nav-active{color:var(--white);}
+    .nav-links>li>a:hover::after,.nav-links>li>span:hover::after,.nav-links>li>a.active::after,.nav-links>li>span.nav-active::after{transform:scaleX(1);transform-origin:left;}
+    .nav-arrow{font-size:.5rem;opacity:.6;transition:transform .2s;}
+    .nav-links>li:hover .nav-arrow{transform:rotate(180deg);}
+    .nav-dropdown{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);min-width:200px;background:rgba(8,8,15,.97);backdrop-filter:blur(24px);border:1px solid var(--mist-line);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility .25s;z-index:calc(var(--z-nav)+1);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+    .nav-links>li:hover .nav-dropdown{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+    .nav-dropdown a{display:block;padding:9px 20px;font-size:.75rem;font-weight:300;color:rgba(255,255,255,.72);letter-spacing:.05em;text-transform:uppercase;transition:color .18s,background .18s,padding-left .2s;white-space:nowrap;}
+    .nav-dropdown a:hover{color:var(--rose);background:var(--rose-fade);padding-left:26px;}
+    .nav-right{display:flex;align-items:center;gap:10px;flex:none;}
+    .nav-btn-login{font-size:.72rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.1);padding:9px 20px;border-radius:4px;transition:color .18s,border-color .18s;}
+    .nav-btn-login:hover{color:var(--white);border-color:rgba(255,255,255,.25);}
+    .nav-btn-demo{font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--white);background:var(--rose);padding:9px 20px;border-radius:4px;transition:box-shadow .28s;}
+    .nav-btn-demo:hover{box-shadow:0 0 40px rgba(255,45,107,.4);}
+    .nav-ham{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer;}
+    .nav-ham span{display:block;width:22px;height:1px;background:var(--white);transition:transform .3s var(--ease-out),opacity .3s;}
+    .nav-ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+    .nav-ham.open span:nth-child(2){opacity:0;}
+    .nav-ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+    .nav-mobile{display:none;position:fixed;top:var(--nav-height);left:0;right:0;background:rgba(4,4,10,.98);backdrop-filter:blur(24px);border-bottom:1px solid var(--mist-line);padding:28px var(--gutter);z-index:calc(var(--z-nav)-1);flex-direction:column;max-height:calc(100vh - var(--nav-height));overflow-y:auto;}
+    .nav-mobile.open{display:flex;}
+    .nav-mobile>a,.nav-mobile .mob-label{font-size:.95rem;font-weight:300;color:rgba(255,255,255,.72);letter-spacing:.06em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--mist-line);transition:color .18s;display:block;}
+    .nav-mobile>a:hover{color:var(--rose);}
+    .nav-mobile .mob-section{border-bottom:1px solid var(--mist-line);}
+    .nav-mobile .mob-label{border-bottom:none;color:var(--white);font-weight:400;}
+    .nav-mobile .mob-children{padding:0 0 10px 16px;display:flex;flex-direction:column;}
+    .nav-mobile .mob-children a{font-size:.8rem;color:rgba(255,255,255,.72);padding:6px 0;letter-spacing:.05em;text-transform:uppercase;transition:color .18s;display:block;}
+    .nav-mobile .mob-children a:hover{color:var(--rose);}
+    .mob-btns{display:flex;gap:10px;margin-top:20px;}
+    .mob-btns a,.mob-btns button{flex:1;text-align:center;padding:13px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;cursor:pointer;}
+    .mob-login{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.15);}
+    .mob-demo{background:var(--rose);color:var(--white);border:none;}
+    @media(max-width:1200px){.nav-links>li>a,.nav-links>li>span{padding:8px 7px;font-size:.68rem;}}
+    @media(max-width:1024px){.nav-links,.nav-right{display:none;}.nav-ham{display:flex;}}
+
+    /* ─── BOOK DEMO MODAL ─── */
+    .bdm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}
+    .bdm-overlay.open{opacity:1;visibility:visible;}
+    .bdm-modal{position:relative;width:100%;max-width:560px;background:rgba(8,8,15,.97);border:1px solid var(--rose-border);border-radius:12px;padding:48px 44px;box-shadow:0 0 80px rgba(255,45,107,.08),0 30px 80px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .35s var(--ease-out);max-height:90vh;overflow-y:auto;}
+    .bdm-overlay.open .bdm-modal{transform:translateY(0) scale(1);}
+    .bdm-close{position:absolute;top:18px;right:20px;background:none;border:none;color:rgba(255,255,255,.35);font-size:1.5rem;cursor:pointer;padding:4px 8px;transition:color .2s;line-height:1;}
+    .bdm-close:hover{color:var(--rose);}
+    .bdm-tag{font-family:var(--font-mono);font-size:.58rem;font-weight:700;letter-spacing:.22em;color:var(--rose);text-transform:uppercase;margin-bottom:12px;}
+    .bdm-title{font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.2;}
+    .bdm-sub{font-size:.82rem;color:var(--silver);margin-bottom:32px;font-weight:300;}
+    .bdm-field{margin-bottom:16px;}
+    .bdm-field label{display:block;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px;}
+    .bdm-field input,.bdm-field textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:12px 16px;font-size:.88rem;color:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;font-family:var(--font-body);}
+    .bdm-field textarea{resize:vertical;min-height:80px;}
+    .bdm-field input:focus,.bdm-field textarea:focus{border-color:var(--rose-border);box-shadow:0 0 0 3px rgba(255,45,107,.08);}
+    .bdm-field input::placeholder,.bdm-field textarea::placeholder{color:rgba(255,255,255,.2);}
+    .bdm-checkbox{display:flex;align-items:flex-start;gap:10px;margin:20px 0 24px;cursor:pointer;}
+    .bdm-checkbox input[type="checkbox"]{width:16px;height:16px;min-width:16px;margin-top:2px;accent-color:var(--rose);}
+    .bdm-checkbox span{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.5;}
+    .bdm-checkbox span a{color:var(--rose);text-decoration:underline;}
+    .bdm-submit{width:100%;padding:15px;background:var(--rose);color:var(--white);border:none;border-radius:6px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,transform .2s;}
+    .bdm-submit:hover{box-shadow:0 0 32px rgba(255,45,107,.4);transform:translateY(-1px);}
+    .bdm-success{text-align:center;padding:20px 0;display:none;}
+    .bdm-success .chk{font-size:2.5rem;margin-bottom:12px;}
+    .bdm-success h3{font-family:var(--font-display);font-size:1.4rem;color:var(--white);margin-bottom:8px;}
+    .bdm-success p{font-size:.85rem;color:var(--silver);}
+
+    /* ─── LAYOUT UTILS ─── */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 var(--gutter);position:relative;z-index:2;}
+    .section{position:relative;z-index:2;padding:80px 0;}
+    .section:first-of-type{padding-top:calc(var(--nav-height) + 80px);}
+    .text-center{text-align:center;}
+    .rose{color:var(--rose);}
+
+    /* ─── SHARED: BADGE ─── */
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rose-border);border-radius:50px;padding:7px 20px;font-family:var(--font-mono);font-size:.6rem;font-weight:700;letter-spacing:.18em;color:var(--rose);text-transform:uppercase;margin-bottom:24px;}
+
+    /* ─── SHARED: GLASS CARD ─── */
+    .glass-card{background:rgba(15,15,28,.7);border:1px solid rgba(255,255,255,.07);border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);}
+
+    /* ─── SHARED: HOVER CARD ─── */
+    .hover-card{transition:transform .35s var(--ease-out),border-color .35s var(--ease-out),box-shadow .35s var(--ease-out);}
+    .hover-card:hover{transform:translateY(-5px);border-color:rgba(255,45,107,.25);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 30px rgba(255,45,107,.07);}
+
+    /* ─── SECTION 1: HERO ─── */
+    .hero-about{text-align:center;padding-bottom:0;}
+    .hero-about h1{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:900;line-height:1.15;margin-bottom:28px;}
+    .hero-about h1 .line2{display:block;color:var(--rose);}
+    .hero-about .subtitle{font-size:clamp(.88rem,1.6vw,1rem);color:var(--silver);max-width:680px;margin:0 auto;line-height:1.8;font-weight:300;}
+    .hero-about .subtitle p+p{margin-top:14px;}
+
+    /* ─── SECTION 2: STATS BAR ─── */
+    .stats-bar{padding:48px var(--gutter);}
+    .stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,.07);border-radius:16px;overflow:hidden;background:rgba(15,15,28,.7);backdrop-filter:blur(12px);}
+    .stat-item{padding:40px 32px;text-align:center;border-right:1px solid rgba(255,255,255,.07);position:relative;}
+    .stat-item:last-child{border-right:none;}
+    .stat-item::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,45,107,.3),transparent);opacity:0;transition:opacity .35s;}
+    .stat-item:hover::before{opacity:1;}
+    .stat-icon{font-size:1.6rem;margin-bottom:12px;display:block;}
+    .stat-num{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:var(--white);line-height:1;margin-bottom:6px;}
+    .stat-label{font-size:.78rem;color:var(--silver);font-weight:300;letter-spacing:.04em;}
+    @media(max-width:768px){.stats-inner{grid-template-columns:repeat(2,1fr);}.stat-item:nth-child(2){border-right:none;}.stat-item:nth-child(3){border-right:1px solid rgba(255,255,255,.07);border-top:1px solid rgba(255,255,255,.07);}.stat-item:nth-child(4){border-right:none;border-top:1px solid rgba(255,255,255,.07);}}
+    @media(max-width:440px){.stats-inner{grid-template-columns:1fr;}.stat-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.07);}.stat-item:last-child{border-bottom:none;}}
+
+    /* ─── SECTION 3: MISSION + VISION ─── */
+    .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+    @media(max-width:768px){.mv-grid{grid-template-columns:1fr;}}
+    .mv-card{padding:40px 36px;border-radius:16px;position:relative;overflow:hidden;}
+    .mv-card.mission{background:rgba(15,15,28,.7);border:1px solid rgba(255,255,255,.07);}
+    .mv-card.vision{background:rgba(255,45,107,.04);border:1px solid rgba(255,45,107,.15);}
+    .mv-card::after{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(255,45,107,.08) 0%,transparent 70%);pointer-events:none;border-radius:50%;}
+    .mv-icon{width:56px;height:56px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:24px;position:relative;z-index:1;}
+    .mv-card h3{font-family:var(--font-body);font-size:1.3rem;font-weight:600;color:var(--white);margin-bottom:16px;position:relative;z-index:1;}
+    .mv-card p{font-size:.9rem;color:var(--silver);line-height:1.75;font-weight:300;position:relative;z-index:1;}
+    .mv-card p .rose{font-weight:500;}
+
+    /* ─── SECTION 4: CORE PRINCIPLES ─── */
+    .principles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+    @media(max-width:900px){.principles-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:480px){.principles-grid{grid-template-columns:1fr;}}
+    .principle-card{padding:32px 28px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.07);transition:transform .35s var(--ease-out),border-color .35s,box-shadow .35s;}
+    .principle-card:hover{transform:translateY(-5px);border-color:rgba(255,45,107,.22);box-shadow:0 18px 50px rgba(0,0,0,.4),0 0 24px rgba(255,45,107,.06);}
+    .principle-icon{width:48px;height:48px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:20px;}
+    .principle-card h4{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:10px;}
+    .principle-card p{font-size:.82rem;color:var(--silver);line-height:1.65;font-weight:300;}
+
+    /* ─── SECTION 5: TEAM ─── */
+    .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    @media(max-width:640px){.team-grid{grid-template-columns:1fr;}}
+    .team-card{padding:32px 28px;border-radius:16px;background:var(--card);border:1px solid rgba(255,255,255,.07);display:flex;align-items:flex-start;gap:20px;transition:transform .35s var(--ease-out),border-color .35s,box-shadow .35s;}
+    .team-card:hover{transform:translateY(-4px);border-color:rgba(255,45,107,.22);box-shadow:0 16px 48px rgba(0,0,0,.4),0 0 20px rgba(255,45,107,.05);}
+    .team-icon{width:48px;height:48px;min-width:48px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+    .team-card-body h4{font-size:1rem;font-weight:600;color:var(--white);margin-bottom:8px;}
+    .team-card-body p{font-size:.82rem;color:var(--silver);line-height:1.65;font-weight:300;}
+
+    /* ─── SECTION 6: FRAMEWORKS ─── */
+    .fw-pills{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px;}
+    .fw-pill{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:11px 22px;font-size:.82rem;color:rgba(255,255,255,.8);font-weight:400;transition:border-color .25s,color .25s;}
+    .fw-pill:hover{border-color:rgba(255,45,107,.3);color:var(--rose);}
+    .fw-pill::before{content:'✓';font-size:.65rem;color:var(--rose);font-weight:700;}
+
+    /* ─── SECTION 7: CTA ─── */
+    .cta-wrap{padding:0 0 80px;}
+    .cta-card{border-radius:20px;padding:72px 60px;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,45,107,.06) 0%,rgba(100,30,200,.04) 100%);border:1px solid rgba(255,45,107,.15);}
+    .cta-card::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;background:radial-gradient(circle,rgba(255,45,107,.1) 0%,transparent 70%);pointer-events:none;border-radius:50%;}
+    .cta-shield{width:64px;height:64px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 28px;position:relative;z-index:1;}
+    .cta-card h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,3rem);font-weight:900;color:var(--white);margin-bottom:16px;position:relative;z-index:1;line-height:1.15;}
+    .cta-card p{font-size:.95rem;color:var(--silver);max-width:560px;margin:0 auto 40px;line-height:1.75;font-weight:300;position:relative;z-index:1;}
+    .cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+    .cta-btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:var(--white);padding:15px 36px;border-radius:6px;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:box-shadow .25s,transform .2s;}
+    .cta-btn-primary:hover{box-shadow:0 0 40px rgba(255,45,107,.45);transform:translateY(-2px);}
+    .cta-btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);padding:15px 36px;border-radius:6px;font-size:.85rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:border-color .25s,color .25s;}
+    .cta-btn-secondary:hover{border-color:rgba(255,255,255,.35);color:var(--white);}
+
+    /* ─── SECTION HEADINGS ─── */
+    .section-head{text-align:center;margin-bottom:52px;}
+    .section-h2{font-family:var(--font-display);font-size:clamp(1.9rem,3.5vw,3rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:14px;}
+    .section-sub{font-size:.9rem;color:var(--silver);max-width:560px;margin:0 auto;line-height:1.75;font-weight:300;}
+
+    /* ─── SCROLL REVEAL ─── */
+    .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);}
+    .rv.in{opacity:1;transform:none;}
+    .d1{transition-delay:.07s;} .d2{transition-delay:.14s;} .d3{transition-delay:.21s;} .d4{transition-delay:.28s;}
+
+    /* ─── FOOTER ─── */
+    .page-foot{position:relative;z-index:2;border-top:1px solid var(--mist-line);padding:28px var(--gutter);text-align:center;font-size:.75rem;color:rgba(255,255,255,.28);letter-spacing:.06em;}
+    .page-foot a{color:var(--rose);}
+  </style>
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="cookie-consent.css" />
+</head>
+<body>
+
+<!-- ═══ BOOK DEMO MODAL ═══ -->
+<div class="bdm-overlay" id="bdm-overlay">
+  <div class="bdm-modal">
+    <button class="bdm-close" id="bdm-close">&times;</button>
+    <div id="bdm-form-wrap">
+      <div class="bdm-tag">// Request Access</div>
+      <h2 class="bdm-title">Book Your Demo</h2>
+      <p class="bdm-sub">Let our team show you what StartiqosAI can unlock for your startup.</p>
+      <div class="bdm-field"><label>Full Name</label><input type="text" placeholder="Jane Founder"></div>
+      <div class="bdm-field"><label>Company / Startup Name</label><input type="text" placeholder="Acme Corp"></div>
+      <div class="bdm-field"><label>Work Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="bdm-field"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      <div class="bdm-field"><label>Special Requirements</label><textarea placeholder="Tell us about your startup…"></textarea></div>
+      <label class="bdm-checkbox"><input type="checkbox" id="bdm-privacy"><span>I agree to the <a href="#">Privacy Policy</a> and consent to being contacted by StartiqosAI.</span></label>
+      <button class="bdm-submit" id="bdm-submit">Book My Demo →</button>
+    </div>
+    <div class="bdm-success" id="bdm-success">
+      <div class="chk">✦</div>
+      <h3>You're on the list.</h3>
+      <p>Our team will reach out within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-text">Start</span>
+    <span class="nav-logo-ai">iqosAI</span>
+  </a>
+  <button class="nav-ham" id="nav-ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li>
+      <span class="nav-active">About Us <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="about.html#mission">Our Mission</a>
+        <a href="about.html#vision">Our Vision</a>
+        <a href="about.html#team">Our Team</a>
+      </div>
+    </li>
+    <li>
+      <span>Industries <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="industries/startups.html">Startups</a>
+        <a href="industries/saas.html">SaaS</a>
+        <a href="industries/ecommerce.html">E-Commerce</a>
+        <a href="industries/education.html">Education</a>
+        <a href="industries/ai-startups.html">AI Startups</a>
+        <a href="industries/b2b-companies.html">B2B Companies</a>
+        <a href="industries/d2c-brands.html">D2C Brands</a>
+      </div>
+    </li>
+    <li>
+      <span>Services <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="services.html">Idea Validation</a>
+        <a href="services.html">Pitch Deck OS</a>
+        <a href="services.html">Founder OS</a>
+        <a href="services.html">Talent OS</a>
+      </div>
+    </li>
+    <li>
+      <span>Platform <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="index.html#platform">Startup Intelligence</a>
+        <a href="index.html#platform">Dashboard</a>
+        <a href="index.html#platform">AI Workflows</a>
+      </div>
+    </li>
+    <li>
+      <span>Resources <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="index.html#insights">Blogs</a>
+        <a href="index.html#insights">Case Studies</a>
+        <a href="index.html#insights">Insights</a>
+      </div>
+    </li>
+    <li><a href="index.html#cta">Careers</a></li>
+    <li><a href="index.html#cta">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="login.html" class="nav-btn-login">Login</a>
+    <button class="nav-btn-demo" id="book-demo-btn">Book Demo</button>
+  </div>
+</nav>
+<div id="nav-mobile" class="nav-mobile">
+  <a href="index.html">Home</a>
+  <div class="mob-section"><div class="mob-label">About Us</div><div class="mob-children"><a href="about.html#mission">Our Mission</a><a href="about.html#vision">Our Vision</a><a href="about.html#team">Our Team</a></div></div>
+  <div class="mob-section"><div class="mob-label">Industries</div><div class="mob-children"><a href="industries/startups.html">Startups</a><a href="industries/saas.html">SaaS</a><a href="industries/ecommerce.html">E-Commerce</a><a href="industries/education.html">Education</a></div></div>
+  <div class="mob-section"><div class="mob-label">Services</div><div class="mob-children"><a href="services.html">Idea Validation</a><a href="services.html">Pitch Deck OS</a><a href="services.html">Founder OS</a><a href="services.html">Talent OS</a></div></div>
+  <div class="mob-section"><div class="mob-label">Platform</div><div class="mob-children"><a href="index.html#platform">Startup Intelligence</a><a href="index.html#platform">Dashboard</a><a href="index.html#platform">AI Workflows</a></div></div>
+  <div class="mob-section"><div class="mob-label">Resources</div><div class="mob-children"><a href="index.html#insights">Blogs</a><a href="index.html#insights">Case Studies</a><a href="index.html#insights">Insights</a></div></div>
+  <a href="index.html#cta">Careers</a>
+  <a href="index.html#cta">Contact Us</a>
+  <div class="mob-btns"><a href="login.html" class="mob-login">Login</a><button class="mob-demo" id="book-demo-btn-mob">Book Demo</button></div>
+</div>
+
+<!-- ═══ BG LAYERS ═══ -->
+<div class="page-bg"></div>
+<div class="page-grid"></div>
+<div class="page-beams"></div>
+
+<!-- ═══ SECTION 1: HERO ═══ -->
+<section class="section hero-about">
+  <div class="container">
+    <div class="badge rv">🛡️ About StartiqosAI</div>
+    <h1 class="rv d1">
+      Building Startups.<br>
+      <span class="line2">Powered by Intelligence.</span>
+    </h1>
+    <div class="subtitle rv d2">
+      <p>StartiqosAI is the world's first complete AI-powered Startup Operating System.</p>
+      <p>We help every founder build a better startup by replacing guesswork with structured intelligence — from the first idea to the final outcome.</p>
+      <p>Our platform brings together idea validation, pitch deck building, talent discovery, marketing support, and execution workflows in one place, so founders can build with zero guesswork.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 2: STATS BAR ═══ -->
+<section class="stats-bar" style="position:relative;z-index:2;">
+  <div class="container">
+    <div class="stats-inner rv">
+      <div class="stat-item">
+        <span class="stat-icon">🎯</span>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Founder Focused</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🛡️</span>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Startups Supported</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⚡</span>
+        <div class="stat-num">10X</div>
+        <div class="stat-label">Faster Execution</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">⭐</span>
+        <div class="stat-num">Zero</div>
+        <div class="stat-label">Guesswork</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3: MISSION + VISION ═══ -->
+<section class="section" id="mission" style="padding-top:0;">
+  <div class="container">
+    <div class="mv-grid">
+      <div class="mv-card mission rv">
+        <div class="mv-icon">🎯</div>
+        <h3>Our Mission</h3>
+        <p>To give every founder the systems, structure, and intelligence they need to <span class="rose">build, grow, and scale with confidence.</span></p>
+      </div>
+      <div class="mv-card vision rv d1" id="vision">
+        <div class="mv-icon">👁️</div>
+        <h3>Our Vision</h3>
+        <p>To become the global operating system for startups — where every founder has access to the tools, talent, and intelligence to <span class="rose">build the future.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4: CORE PRINCIPLES ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge rv">Our DNA</div>
+      <h2 class="section-h2 rv d1">Core <span class="rose">Principles</span></h2>
+      <p class="section-sub rv d2">The values that drive our methodologies, engineered to help you build and scale with confidence.</p>
+    </div>
+    <div class="principles-grid">
+      <div class="principle-card rv">
+        <div class="principle-icon">🛡️</div>
+        <h4>Founder First</h4>
+        <p>Everything we build is designed to solve real problems faced by founders every day.</p>
+      </div>
+      <div class="principle-card rv d1">
+        <div class="principle-icon">🎯</div>
+        <h4>Smart Execution</h4>
+        <p>We replace guesswork with structured intelligence and actionable workflows.</p>
+      </div>
+      <div class="principle-card rv d2">
+        <div class="principle-icon">👥</div>
+        <h4>Growth Focused</h4>
+        <p>We help startups not just launch, but grow, scale, and create real impact.</p>
+      </div>
+      <div class="principle-card rv d3">
+        <div class="principle-icon">⚡</div>
+        <h4>AI-Powered</h4>
+        <p>We use AI to simplify complexity and accelerate every step of the startup journey.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 5: TEAM ═══ -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge rv">Our Team</div>
+      <h2 class="section-h2 rv d1">Powered by <span class="rose">World-Class Talent</span></h2>
+      <p class="section-sub rv d2">Our team blends deep domain expertise with a passion for innovation, bringing world-class execution to every founder we serve.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card rv">
+        <div class="team-icon">👁️</div>
+        <div class="team-card-body">
+          <h4>Fresh Perspectives</h4>
+          <p>A dynamic team of innovators, builders, and thinkers bringing modern approaches to startup growth.</p>
+        </div>
+      </div>
+      <div class="team-card rv d1">
+        <div class="team-icon">⚡</div>
+        <div class="team-card-body">
+          <h4>Agile &amp; Adaptive</h4>
+          <p>We move fast, adapt faster, and stay ahead of startup challenges with flexible solutions.</p>
+        </div>
+      </div>
+      <div class="team-card rv d2">
+        <div class="team-icon">🔒</div>
+        <div class="team-card-body">
+          <h4>Deep Expertise</h4>
+          <p>Experts in AI, product, marketing, operations, and growth — all working together for your success.</p>
+        </div>
+      </div>
+      <div class="team-card rv d3">
+        <div class="team-icon">📈</div>
+        <div class="team-card-body">
+          <h4>Proven Track Record</h4>
+          <p>We've helped startups validate, launch, and scale across industries with measurable results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 6: FRAMEWORKS ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="badge rv">Frameworks We Work With</div>
+      <h2 class="section-h2 rv d1">Built on <span class="rose">Trusted Frameworks</span></h2>
+      <p class="section-sub rv d2">We follow global best practices and frameworks to ensure quality, security, and scalability at every step.</p>
+    </div>
+    <div class="fw-pills rv d3">
+      <span class="fw-pill">Lean Startup</span>
+      <span class="fw-pill">Customer Development</span>
+      <span class="fw-pill">Agile Methodology</span>
+      <span class="fw-pill">OKR Framework</span>
+      <span class="fw-pill">AI Best Practices</span>
+      <span class="fw-pill">Data-Driven Growth</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 7: CTA ═══ -->
+<section class="cta-wrap" style="position:relative;z-index:2;">
+  <div class="container">
+    <div class="cta-card rv">
+      <div class="cta-shield">🛡️</div>
+      <h2>Ready to Build <span class="rose">Something Amazing?</span></h2>
+      <p>Join thousands of founders who are building smarter and faster with StartiqosAI. Let's turn your idea into a scalable success story.</p>
+      <div class="cta-btns">
+        <button class="cta-btn-primary" id="cta-demo-btn">Book Demo →</button>
+        <button class="cta-btn-secondary">👥 Join Our Community</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="page-foot">
+  © 2025 StartiqosAI · All rights reserved · <a href="index.html">Back to Home</a>
+</footer>
+
+<script>
+  'use strict';
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('sticky', window.scrollY > 20), { passive:true });
+  const ham = document.getElementById('nav-ham');
+  const mob = document.getElementById('nav-mobile');
+  ham?.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), { threshold:0.07 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  const overlay = document.getElementById('bdm-overlay');
+  const closeBtn = document.getElementById('bdm-close');
+  const submit = document.getElementById('bdm-submit');
+  const formWrap = document.getElementById('bdm-form-wrap');
+  const success = document.getElementById('bdm-success');
+  function openModal() { overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal() { overlay.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('book-demo-btn')?.addEventListener('click', openModal);
+  document.getElementById('book-demo-btn-mob')?.addEventListener('click', openModal);
+  document.getElementById('cta-demo-btn')?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  overlay?.addEventListener('click', e => { if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+</script>
+<script src="emailjs-integration.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setupBookDemoForm({
+      formId: 'bdm-form-wrap',
+      submitBtnId: 'bdm-submit',
+      nameId: 'bdm-name',
+      companyId: 'bdm-company',
+      emailId: 'bdm-email',
+      phoneId: 'bdm-phone',
+      roleId: 'bdm-role',
+      stageId: 'bdm-stage',
+      serviceId: 'bdm-service',
+      messageId: 'bdm-requirements',
+      privacyId: 'bdm-privacy',
+      successId: 'bdm-success'
+    });
+  });
+</script>
+  <!-- Cookie Consent System -->
+  <script src="cookie-consent.js"></script>
+</body>
+</html>

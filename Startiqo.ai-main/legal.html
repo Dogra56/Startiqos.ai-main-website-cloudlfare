@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal | StartiqosAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;family=Outfit:wght@200;300;400;500;600&amp;family=Orbitron:wght@600;700;900&amp;display=swap" rel="stylesheet" />
+  <style>
+    /* ════════════════ TOKENS ════════════════ */
+    :root {
+      --ink:#04040a; --ink2:#08080f; --card:#0f0f1c; --card2:rgba(255,255,255,0.02);
+      --rose:#ff2d6b; --rose-fade:rgba(255,45,107,.08); --rose-border:rgba(255,45,107,.15);
+      --white:#ffffff; --silver:#a8a8b8; --dim:rgba(255,255,255,.55);
+      --mist:rgba(255,255,255,.06); --mist-line:rgba(255,255,255,.07);
+      --font-d:'Playfair Display',Georgia,serif;
+      --font-m:'Orbitron',monospace;
+      --font-b:'Outfit',sans-serif;
+      --max:1000px; --nav-h:72px; --g:clamp(16px,4vw,56px);
+      --ease:cubic-bezier(.16,1,.3,1); --z-nav:1000;
+    }
+    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;font-size:16px;}
+    body{background:var(--ink);color:var(--white);font-family:var(--font-b);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+    a{text-decoration:none;color:inherit;}
+    ul{list-style:none;}
+    button{background:none;border:none;cursor:pointer;font-family:var(--font-b);}
+
+    /* ════ PAGE BACKGROUND ════ */
+    .pg-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--ink);}
+    .pg-bg::before{content:'';position:absolute;top:-10%;left:-5%;width:60%;height:60%;background:radial-gradient(ellipse at 25% 20%,rgba(255,45,107,.08) 0%,transparent 65%);}
+    .pg-bg::after{content:'';position:absolute;bottom:-10%;right:-5%;width:55%;height:55%;background:radial-gradient(ellipse at 75% 80%,rgba(100,30,200,.05) 0%,transparent 60%);}
+    .pg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.014) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.014) 1px,transparent 1px);background-size:80px 80px;}
+
+    /* ════ PROGRESS BAR ════ */
+    #progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--rose);width:0%;z-index:9999;transition:width .1s;box-shadow:0 0 8px rgba(255,45,107,.5);}
+
+    /* ════ NAVBAR ════ */
+    #main-nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);z-index:var(--z-nav);background:rgba(4,4,10,.9);border-bottom:1px solid var(--mist-line);backdrop-filter:blur(24px);}
+    .nav-logo{display:flex;align-items:baseline;}
+    .nav-logo-t{font-family:var(--font-m);font-size:1.05rem;font-weight:700;color:var(--white);letter-spacing:.06em;}
+    .nav-logo-d{font-family:var(--font-m);font-size:1.05rem;color:var(--rose);}
+    .nav-logo-a{font-family:var(--font-m);font-size:1.05rem;color:var(--rose);font-weight:700;letter-spacing:.04em;}
+    .nav-links{display:flex;align-items:center;gap:4px;}
+    .nav-links>li{position:relative;}
+    .nav-links>li>a,.nav-links>li>span{font-size:.72rem;font-weight:300;color:var(--silver);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;position:relative;transition:color .18s;}
+    .nav-links>li>a::after,.nav-links>li>span::after{content:'';position:absolute;bottom:0;left:10px;right:10px;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease);}
+    .nav-links>li>a:hover,.nav-links>li>span:hover{color:var(--white);}
+    .nav-links>li>a:hover::after,.nav-links>li>span:hover::after{transform:scaleX(1);transform-origin:left;}
+    .nav-arrow{font-size:.5rem;opacity:.6;transition:transform .2s;}
+    .nav-links>li:hover .nav-arrow{transform:rotate(180deg);}
+    .nav-dd{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);min-width:200px;background:rgba(8,8,15,.97);backdrop-filter:blur(24px);border:1px solid var(--mist-line);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;z-index:calc(var(--z-nav)+1);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+    .nav-links>li:hover .nav-dd{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+    .nav-dd a{display:block;padding:9px 20px;font-size:.75rem;font-weight:300;color:var(--silver);letter-spacing:.05em;text-transform:uppercase;transition:color .18s,background .18s,padding-left .2s;white-space:nowrap;}
+    .nav-dd a:hover{color:var(--rose);background:var(--rose-fade);padding-left:26px;}
+    .nav-right{display:flex;align-items:center;gap:10px;flex:none;}
+    .nav-login{font-size:.72rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);border:1px solid rgba(255,255,255,.1);padding:9px 20px;border-radius:4px;transition:color .18s,border-color .18s;}
+    .nav-login:hover{color:var(--white);border-color:rgba(255,255,255,.25);}
+    .nav-demo{font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--white);background:var(--rose);padding:9px 20px;border-radius:4px;transition:box-shadow .28s;}
+    .nav-demo:hover{box-shadow:0 0 40px rgba(255,45,107,.4);}
+    .nav-ham{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer;}
+    .nav-ham span{display:block;width:22px;height:1px;background:var(--white);transition:transform .3s var(--ease),opacity .3s;}
+    .nav-ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+    .nav-ham.open span:nth-child(2){opacity:0;}
+    .nav-ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+    .nav-mob{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(4,4,10,.98);backdrop-filter:blur(24px);border-bottom:1px solid var(--mist-line);padding:28px var(--g);z-index:calc(var(--z-nav)-1);flex-direction:column;max-height:calc(100vh - var(--nav-h));overflow-y:auto;}
+    .nav-mob.open{display:flex;}
+    .nav-mob>a,.nav-mob .ml{font-size:.95rem;font-weight:300;color:var(--silver);letter-spacing:.06em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--mist-line);transition:color .18s;display:block;}
+    .nav-mob>a:hover{color:var(--rose);}
+    .nav-mob .ms{border-bottom:1px solid var(--mist-line);}
+    .nav-mob .ml{border-bottom:none;color:var(--white);font-weight:400;}
+    .nav-mob .mc{padding:0 0 10px 16px;display:flex;flex-direction:column;}
+    .nav-mob .mc a{font-size:.8rem;color:var(--silver);padding:6px 0;letter-spacing:.05em;text-transform:uppercase;transition:color .18s;display:block;}
+    .nav-mob .mc a:hover{color:var(--rose);}
+    .mob-btns{display:flex;gap:10px;margin-top:20px;}
+    .mob-btns a,.mob-btns button{flex:1;text-align:center;padding:13px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;cursor:pointer;}
+    .mob-login{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.15);}
+    .mob-demo{background:var(--rose);color:var(--white);border:none;}
+    @media(max-width:1200px){.nav-links>li>a,.nav-links>li>span{padding:8px 7px;font-size:.68rem;}}
+    @media(max-width:1024px){.nav-links,.nav-right{display:none;}.nav-ham{display:flex;}}
+
+    /* ════ BOOK DEMO MODAL ════ */
+    .bdm-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}
+    .bdm-ov.open{opacity:1;visibility:visible;}
+    .bdm-box{position:relative;width:100%;max-width:560px;background:rgba(8,8,15,.97);border:1px solid var(--rose-border);border-radius:12px;padding:48px 44px;box-shadow:0 0 80px rgba(255,45,107,.08),0 30px 80px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .35s var(--ease);max-height:90vh;overflow-y:auto;}
+    .bdm-ov.open .bdm-box{transform:translateY(0) scale(1);}
+    .bdm-x{position:absolute;top:18px;right:20px;background:none;border:none;color:rgba(255,255,255,.35);font-size:1.5rem;cursor:pointer;padding:4px 8px;transition:color .2s;line-height:1;}
+    .bdm-x:hover{color:var(--rose);}
+    .bdm-tag{font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.22em;color:var(--rose);text-transform:uppercase;margin-bottom:12px;}
+    .bdm-h{font-family:var(--font-d);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.2;}
+    .bdm-s{font-size:.82rem;color:var(--silver);margin-bottom:32px;font-weight:300;}
+    .bdm-f{margin-bottom:16px;}
+    .bdm-f label{display:block;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px;}
+    .bdm-f input,.bdm-f textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:12px 16px;font-size:.88rem;color:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;font-family:var(--font-b);}
+    .bdm-f textarea{resize:vertical;min-height:80px;}
+    .bdm-f input:focus,.bdm-f textarea:focus{border-color:var(--rose-border);box-shadow:0 0 0 3px rgba(255,45,107,.08);}
+    .bdm-f input::placeholder,.bdm-f textarea::placeholder{color:rgba(255,255,255,.2);}
+    .bdm-chk{display:flex;align-items:flex-start;gap:10px;margin:20px 0 24px;cursor:pointer;}
+    .bdm-chk input[type=checkbox]{width:16px;height:16px;min-width:16px;margin-top:2px;accent-color:var(--rose);}
+    .bdm-chk span{font-size:.78rem;color:rgba(255,255,255,.45);line-height:1.5;}
+    .bdm-chk span a{color:var(--rose);text-decoration:underline;}
+    .bdm-btn{width:100%;padding:15px;background:var(--rose);color:var(--white);border:none;border-radius:6px;font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,transform .2s;}
+    .bdm-btn:hover{box-shadow:0 0 32px rgba(255,45,107,.4);transform:translateY(-1px);}
+    .bdm-ok{text-align:center;padding:20px 0;display:none;}
+    .bdm-ok .ck{font-size:2.5rem;margin-bottom:12px;}
+    .bdm-ok h3{font-family:var(--font-d);font-size:1.4rem;color:var(--white);margin-bottom:8px;}
+    .bdm-ok p{font-size:.85rem;color:var(--silver);}
+    @media(max-width:600px){.bdm-box{padding:36px 24px;}}
+
+    /* ════ LEGAL PAGE LAYOUT ════ */
+    .legal-wrap{position:relative;z-index:2;padding:calc(var(--nav-h) + 60px) 0 0;}
+
+    /* Page switcher tabs */
+    .page-tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 var(--g) 56px;}
+    .page-tab{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);border:1px solid rgba(255,255,255,.1);padding:10px 22px;border-radius:50px;cursor:pointer;transition:color .2s,border-color .2s,background .2s;}
+    .page-tab:hover{color:var(--white);border-color:rgba(255,255,255,.25);}
+    .page-tab.active{color:var(--white);background:var(--rose);border-color:var(--rose);}
+
+    /* ── Hero ── */
+    .legal-hero{text-align:center;padding:0 var(--g) 56px;}
+    .legal-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rose-border);border-radius:50px;padding:7px 20px;font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.18em;color:var(--rose);text-transform:uppercase;margin-bottom:24px;}
+    .legal-h1{font-family:var(--font-d);font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;line-height:1.1;color:var(--white);margin-bottom:14px;}
+    .legal-meta{font-size:.8rem;color:rgba(255,45,107,.8);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;}
+    .legal-sub{font-size:.95rem;color:var(--silver);max-width:680px;margin:0 auto;line-height:1.75;font-weight:300;}
+
+    /* ── Body Layout ── */
+    .legal-body{max-width:1240px;margin:0 auto;padding:0 var(--g) 100px;display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:start;}
+    @media(max-width:960px){.legal-body{grid-template-columns:1fr;}}
+
+    /* ── TOC Sidebar ── */
+    .toc-wrap{position:sticky;top:calc(var(--nav-h) + 24px);max-height:calc(100vh - var(--nav-h) - 48px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,45,107,.2) transparent;}
+    .toc-wrap::-webkit-scrollbar{width:3px;}
+    .toc-wrap::-webkit-scrollbar-thumb{background:rgba(255,45,107,.2);border-radius:2px;}
+    .toc-title{font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.18em;color:var(--rose);text-transform:uppercase;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--mist-line);}
+    .toc-list{display:flex;flex-direction:column;gap:2px;}
+    .toc-item{display:flex;align-items:center;gap:8px;font-size:.77rem;color:var(--silver);padding:7px 12px;border-radius:6px;cursor:pointer;transition:color .18s,background .18s;border-left:2px solid transparent;}
+    .toc-item:hover{color:var(--white);background:rgba(255,255,255,.04);}
+    .toc-item.active{color:var(--rose);background:var(--rose-fade);border-left-color:var(--rose);}
+    .toc-num{font-family:var(--font-m);font-size:.6rem;color:rgba(255,45,107,.6);min-width:18px;}
+    @media(max-width:960px){.toc-wrap{display:none;}}
+
+    /* ── Content Card ── */
+    .legal-card{background:rgba(255,255,255,.02);border:1px solid var(--rose-border);border-radius:16px;padding:clamp(28px,4vw,56px);position:relative;overflow:hidden;}
+    .legal-card::before{content:'';position:absolute;top:-60px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,45,107,.06) 0%,transparent 70%);pointer-events:none;border-radius:50%;}
+
+    /* ── Legal Typography ── */
+    .legal-section{margin-bottom:48px;scroll-margin-top:calc(var(--nav-h) + 24px);}
+    .legal-section:last-child{margin-bottom:0;}
+
+    .ls-h2{font-family:var(--font-d);font-size:clamp(1.3rem,2.5vw,1.75rem);font-weight:700;color:var(--white);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--mist-line);display:flex;align-items:center;gap:12px;}
+    .ls-h2 .sn{font-family:var(--font-m);font-size:.65rem;font-weight:700;color:rgba(255,45,107,.6);letter-spacing:.1em;}
+
+    .ls-h3{font-family:var(--font-b);font-size:1rem;font-weight:600;color:var(--white);margin:24px 0 10px;}
+    .ls-h3::before{content:'▸ ';color:var(--rose);font-size:.8rem;}
+
+    .ls-p{font-size:.9rem;color:var(--silver);line-height:1.8;margin-bottom:14px;font-weight:300;}
+    .ls-p strong{color:var(--white);font-weight:500;}
+
+    .ls-ul{margin:10px 0 14px 0;display:flex;flex-direction:column;gap:8px;}
+    .ls-ul li{display:flex;align-items:flex-start;gap:10px;font-size:.88rem;color:var(--silver);line-height:1.65;}
+    .ls-ul li::before{content:'';display:block;width:16px;height:16px;min-width:16px;margin-top:3px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:50%;flex-shrink:0;}
+
+    .ls-ol{margin:10px 0 14px 0;display:flex;flex-direction:column;gap:8px;counter-reset:ls-counter;}
+    .ls-ol li{display:flex;align-items:flex-start;gap:12px;font-size:.88rem;color:var(--silver);line-height:1.65;counter-increment:ls-counter;}
+    .ls-ol li::before{content:counter(ls-counter);display:flex;align-items:center;justify-content:center;width:22px;height:22px;min-width:22px;margin-top:2px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:50%;font-size:.65rem;font-family:var(--font-m);color:var(--rose);font-weight:700;flex-shrink:0;}
+
+    /* Table */
+    .ls-table-wrap{overflow-x:auto;margin:16px 0 20px;border-radius:10px;border:1px solid rgba(255,255,255,.08);}
+    .ls-table{width:100%;border-collapse:collapse;font-size:.82rem;}
+    .ls-table thead tr{background:rgba(255,45,107,.06);border-bottom:1px solid rgba(255,45,107,.15);}
+    .ls-table thead th{padding:12px 16px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,45,107,.9);}
+    .ls-table tbody tr{border-bottom:1px solid rgba(255,255,255,.05);transition:background .18s;}
+    .ls-table tbody tr:last-child{border-bottom:none;}
+    .ls-table tbody tr:hover{background:rgba(255,255,255,.025);}
+    .ls-table tbody td{padding:11px 16px;color:var(--silver);line-height:1.5;vertical-align:top;}
+    .ls-table tbody td strong{color:var(--white);}
+
+    /* Callout box */
+    .ls-callout{background:rgba(255,45,107,.05);border:1px solid rgba(255,45,107,.18);border-radius:8px;padding:16px 20px;margin:16px 0 20px;font-size:.86rem;color:rgba(255,255,255,.75);line-height:1.7;}
+    .ls-callout.warn{background:rgba(255,200,0,.04);border-color:rgba(255,200,0,.15);}
+    .ls-callout strong{color:var(--white);}
+
+    /* Do/don't list */
+    .ls-no{display:flex;align-items:flex-start;gap:10px;font-size:.87rem;color:var(--silver);line-height:1.65;margin-bottom:8px;}
+    .ls-no::before{content:'✕';color:var(--rose);font-weight:700;font-size:.85rem;margin-top:1px;flex-shrink:0;}
+
+    /* ── Page selector system ── */
+    .legal-page{display:none;}
+    .legal-page.active{display:block;}
+
+    /* ── Back to Top ── */
+    #back-top{position:fixed;bottom:32px;right:32px;width:44px;height:44px;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--white);z-index:500;opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,box-shadow .3s;transform:translateY(10px);box-shadow:0 0 20px rgba(255,45,107,.3);cursor:pointer;border:none;}
+    #back-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+    #back-top:hover{box-shadow:0 0 32px rgba(255,45,107,.55);}
+
+    /* ── Copy Link Toast ── */
+    .copy-toast{position:fixed;bottom:88px;right:32px;background:rgba(15,15,28,.95);border:1px solid var(--rose-border);border-radius:8px;padding:10px 18px;font-size:.78rem;color:var(--white);z-index:600;opacity:0;visibility:hidden;transition:opacity .25s,transform .25s;transform:translateY(6px);}
+    .copy-toast.show{opacity:1;visibility:visible;transform:translateY(0);}
+
+    /* ── Reveal ── */
+    .rv{opacity:0;transform:translateY(22px);transition:opacity .65s var(--ease),transform .65s var(--ease);}
+    .rv.in{opacity:1;transform:none;}
+    .d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}
+
+    /* ── Footer ── */
+    .pg-foot{position:relative;z-index:2;background:rgba(0,0,0,.3);border-top:1px solid var(--mist-line);padding:60px var(--g) 32px;}
+    .foot-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px;}
+    @media(max-width:900px){.foot-inner{grid-template-columns:1fr 1fr;}}
+    @media(max-width:500px){.foot-inner{grid-template-columns:1fr;}}
+    .foot-brand h3{font-family:var(--font-m);font-size:1rem;font-weight:700;color:var(--white);margin-bottom:10px;}
+    .foot-brand h3 span{color:var(--rose);}
+    .foot-brand p{font-size:.82rem;color:var(--silver);line-height:1.7;font-weight:300;max-width:260px;}
+    .foot-col h4{font-family:var(--font-m);font-size:.6rem;font-weight:700;letter-spacing:.16em;color:var(--rose);text-transform:uppercase;margin-bottom:16px;}
+    .foot-col a,.foot-col span{display:block;font-size:.82rem;color:var(--silver);margin-bottom:9px;transition:color .18s;cursor:pointer;}
+    .foot-col a:hover,.foot-col span:hover{color:var(--white);}
+    .foot-bottom{border-top:1px solid var(--mist-line);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+    .foot-copy{font-size:.75rem;color:rgba(255,255,255,.28);}
+    .foot-legal-links{display:flex;gap:20px;}
+    .foot-legal-links a{font-size:.75rem;color:rgba(255,255,255,.35);transition:color .18s;}
+    .foot-legal-links a:hover{color:var(--rose);}
+  </style>
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="cookie-consent.css" />
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div id="progress-bar"></div>
+
+<!-- BOOK DEMO MODAL -->
+<div class="bdm-ov" id="bdm-ov">
+  <div class="bdm-box">
+    <button class="bdm-x" id="bdm-x">&times;</button>
+    <div id="bdm-fw">
+      <div class="bdm-tag">// Request Access</div>
+      <h2 class="bdm-h">Book Your Demo</h2>
+      <p class="bdm-s">Let our team show you what StartiqosAI can unlock for your startup.</p>
+      <div class="bdm-f"><label>Full Name</label><input type="text" placeholder="Jane Founder"></div>
+      <div class="bdm-f"><label>Company / Startup Name</label><input type="text" placeholder="Acme Corp"></div>
+      <div class="bdm-f"><label>Work Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="bdm-f"><label>Phone Number</label><input type="tel" placeholder="+91 98165 90925"></div>
+      <div class="bdm-f"><label>Special Requirements</label><textarea placeholder="Tell us about your startup…"></textarea></div>
+      <label class="bdm-chk"><input type="checkbox" id="bdm-priv"><span>I agree to the <a href="#">Privacy Policy</a> and consent to being contacted by StartiqosAI.</span></label>
+      <button class="bdm-btn" id="bdm-sub">Book My Demo →</button>
+    </div>
+    <div class="bdm-ok" id="bdm-ok"><div class="ck">✦</div><h3>You're on the list.</h3><p>Our team will reach out within 24 hours.</p></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo"><span class="nav-logo-t">Start</span><span class="nav-logo-a">iqosAI</span></a>
+  <button class="nav-ham" id="nav-ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><span>About Us <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="about.html">Company</a><a href="about.html#mission">Mission</a><a href="about.html#vision">Vision</a><a href="about.html#team">Team</a></div></li>
+    <li><span>Industries <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="industries/startups.html">Startups</a><a href="industries/saas.html">SaaS</a><a href="industries/ecommerce.html">E-Commerce</a><a href="industries/education.html">Education</a><a href="industries/ai-startups.html">AI Startups</a><a href="industries/b2b-companies.html">B2B Companies</a><a href="industries/d2c-brands.html">D2C Brands</a><a href="industries/professional-services.html">Professional Services</a><a href="industries/student-led-ventures.html">Student-led Ventures</a></div></li>
+    <li><span>Services <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="services.html">Idea Validation</a><a href="services.html">Pitch Deck OS</a><a href="services.html">Founder OS</a><a href="services.html">Talent OS</a></div></li>
+    <li><span>Platform <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="index.html#platform">Startup Intelligence</a><a href="index.html#platform">Dashboard</a><a href="index.html#platform">AI Workflows</a></div></li>
+    <li><span>Resources <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="index.html#insights">Blogs</a><a href="index.html#insights">Case Studies</a><a href="index.html#insights">Insights</a></div></li>
+    <li><a href="index.html#cta">Careers</a></li>
+    <li><a href="index.html#cta">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="login.html" class="nav-login">Login</a>
+    <button class="nav-demo" id="book-demo-btn">Book Demo</button>
+  </div>
+</nav>
+<div id="nav-mob" class="nav-mob">
+  <a href="index.html">Home</a>
+  <div class="ms"><div class="ml">About Us</div><div class="mc"><a href="about.html">Company</a><a href="about.html#mission">Mission</a><a href="about.html#vision">Vision</a><a href="about.html#team">Team</a></div></div>
+  <div class="ms"><div class="ml">Industries</div><div class="mc"><a href="industries/startups.html">Startups</a><a href="industries/saas.html">SaaS</a><a href="industries/ecommerce.html">E-Commerce</a><a href="industries/education.html">Education</a></div></div>
+  <div class="ms"><div class="ml">Services</div><div class="mc"><a href="services.html">Idea Validation</a><a href="services.html">Pitch Deck OS</a></div></div>
+  <a href="index.html#cta">Careers</a><a href="index.html#cta">Contact Us</a>
+  <div class="mob-btns"><a href="login.html" class="mob-login">Login</a><button class="mob-demo" id="bdemo-mob">Book Demo</button></div>
+</div>
+
+<!-- BACKGROUNDS -->
+<div class="pg-bg"></div><div class="pg-grid"></div>
+
+<!-- ═══ MAIN LEGAL CONTENT ═══ -->
+<div class="legal-wrap">
+
+  <!-- PAGE SWITCHER TABS -->
+  <div class="page-tabs" id="page-tabs">
+    <button class="page-tab active" data-page="terms">📋 Terms of Service</button>
+    <button class="page-tab" data-page="privacy">🔒 Privacy Policy</button>
+    <button class="page-tab" data-page="cookies">🍪 Cookie Policy</button>
+  </div>
+
+  <!-- ═══ PAGE: TERMS OF SERVICE ═══ -->
+  <div class="legal-page active" id="page-terms">
+    <div class="legal-hero rv">
+      <div class="legal-badge">⚖️ Legal Documents</div>
+      <h1 class="legal-h1">Terms of Service</h1>
+      <div class="legal-meta">Effective Date: 21 June 2026 &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; StartiqosAI</div>
+      <p class="legal-sub">Please review these terms carefully before using StartiqosAI. By accessing our platform, you agree to be bound by these legally binding terms.</p>
+    </div>
+    <div class="legal-body">
+      <aside class="toc-wrap">
+        <div class="toc-title">Contents</div>
+        <nav class="toc-list" id="toc-terms"></nav>
+      </aside>
+      <main class="legal-card rv d1">
+
+        <div class="legal-section" id="t1">
+          <h2 class="ls-h2"><span class="sn">01</span> Acceptance of Terms</h2>
+          <p class="ls-p">These Terms of Service ("Terms") constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("you" or "Customer") and <strong>StartiqosAI</strong> ("StartiqosAI," "we," "us," or "our"), concerning your access to and use of the StartiqosAI website, our AI-powered startup execution and roadmap platform, talent and student-matching features, customer portal, and any related software or services (collectively, the "Services").</p>
+          <p class="ls-p">By accessing or using the Services, you agree that you have read, understood, and agreed to be bound by all of these Terms. If you do not agree with all of these Terms, you are expressly prohibited from using the Services and must discontinue use immediately.</p>
+        </div>
+
+        <div class="legal-section" id="t2">
+          <h2 class="ls-h2"><span class="sn">02</span> Provision of Services</h2>
+          <p class="ls-p">StartiqosAI provides an AI-powered platform for early-stage founders, including (without limitation):</p>
+          <ul class="ls-ul">
+            <li>Idea validation and visual roadmap generation</li>
+            <li>MVP definition and execution planning</li>
+            <li>Landing-page and MVP generation</li>
+            <li>Market-entry planning and risk detection</li>
+            <li>Progress tracking and pitch deck creation</li>
+            <li>Talent and student matching</li>
+          </ul>
+          <p class="ls-p">We reserve the right to modify, update, or discontinue any part of the Services at any time, with or without notice to you.</p>
+          <p class="ls-p">Where you access the Services under a separate, negotiated agreement (such as an enterprise, accelerator, or partner agreement), the terms of that specific agreement shall govern and supersede these general Terms in the event of any conflict.</p>
+        </div>
+
+        <div class="legal-section" id="t3">
+          <h2 class="ls-h2"><span class="sn">03</span> Acceptable Use &amp; Restrictions</h2>
+          <p class="ls-p">You are granted a limited, non-exclusive, non-transferable, and revocable license to access and use the Services strictly in accordance with these Terms. As a condition of your use, you agree <strong>not</strong> to:</p>
+          <ul class="ls-ul">
+            <li>Use the Services for any unlawful purpose or in violation of any applicable law, including the Indian Information Technology Act, 2000 and the Digital Personal Data Protection Act, 2023</li>
+            <li>Reverse engineer, decompile, disassemble, or attempt to discover the source code, prompts, methodology, or underlying logic of our platform or AI agents</li>
+            <li>Attempt to bypass or circumvent any security features, usage limits, or rate-limiting measures</li>
+            <li>Resell, sublicense, white-label, or distribute the Services or AI-generated outputs to any third party as a competing product, without our prior written consent</li>
+            <li>Submit any idea, data, or content that infringes the intellectual property, privacy, or other rights of any third party</li>
+            <li>Use the Services to generate or distribute false, misleading, or fraudulent information to investors, partners, customers, or any other third party</li>
+            <li>Use automated means (bots, scrapers) to access the Services beyond what is provided through our supported interfaces</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="t4">
+          <h2 class="ls-h2"><span class="sn">04</span> User Accounts &amp; Security</h2>
+          <p class="ls-p">To access certain features (such as the customer portal, roadmap dashboard, or talent/student matching), you may be required to register for an account. You agree to provide accurate, current, and complete information and to keep this information updated.</p>
+          <p class="ls-p">You are solely responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account. You must notify us immediately at <strong>info@StartiqosAI.com</strong> of any unauthorized use or suspected breach of security.</p>
+        </div>
+
+        <div class="legal-section" id="t5">
+          <h2 class="ls-h2"><span class="sn">05</span> Intellectual Property Rights</h2>
+          <p class="ls-p">Unless otherwise indicated, the Services and all source code, databases, functionality, software, website design, methodology, agent workflows, audio, video, text, and graphics on the Site (collectively, the "Content"), and the trademarks, service marks, and logos contained therein (the "Marks"), are owned or controlled by us or licensed to us, and are protected by copyright and trademark laws.</p>
+          <p class="ls-p">You retain all intellectual property rights to the idea, business information, content, and other data you submit to the platform ("Your Input Data"). You grant us a limited, secure license to process Your Input Data — including via our AI agents and AI infrastructure providers — solely to the extent necessary to generate outputs and otherwise provide the Services to you.</p>
+          <p class="ls-p">AI-generated outputs produced for your account are made available to you for your own use under these Terms. We do not claim ownership over the specific business content you generate, but our underlying methodology, templates, prompts, and platform design remain our intellectual property.</p>
+        </div>
+
+        <div class="legal-section" id="t6">
+          <h2 class="ls-h2"><span class="sn">06</span> Fees &amp; Payment</h2>
+          <p class="ls-p">For paid tiers of the Services, you agree to pay all applicable fees as set forth in the relevant subscription plan presented to you at the time of purchase. All fees are exclusive of applicable taxes, levies, or duties imposed by taxing authorities (such as GST in India), and you shall be responsible for payment of all such taxes.</p>
+          <p class="ls-p">Unless otherwise stated, subscriptions automatically renew at the end of the billing cycle. You may cancel your subscription at any time, which will take effect at the end of the current billing cycle. We do not provide refunds for partial months or unused services, except where required by applicable law.</p>
+          <p class="ls-p">Certain agent features (such as Market Entry Planning, Risk Detection, or other usage-metered features) may be subject to monthly usage caps as described in your subscription plan.</p>
+        </div>
+
+        <div class="legal-section" id="t7">
+          <h2 class="ls-h2"><span class="sn">07</span> Disclaimer of Warranties</h2>
+          <div class="ls-callout warn">
+            <strong>THE SERVICES ARE PROVIDED ON AN "AS-IS" AND "AS-AVAILABLE" BASIS.</strong> YOU AGREE THAT YOUR USE OF THE SERVICES WILL BE AT YOUR SOLE RISK. TO THE FULLEST EXTENT PERMITTED BY LAW, WE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, IN CONNECTION WITH THE SERVICES AND YOUR USE THEREOF, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+          </div>
+          <p class="ls-p">Our AI agents and tools are designed to assist with startup planning and execution. They <strong>do not</strong> constitute legal, financial, investment, tax, or other professional advice, and do not guarantee any business outcome, funding result, or market success. You are solely responsible for independently verifying any output and for consulting qualified professionals before making business, financial, or legal decisions.</p>
+        </div>
+
+        <div class="legal-section" id="t8">
+          <h2 class="ls-h2"><span class="sn">08</span> Limitation of Liability</h2>
+          <div class="ls-callout warn">
+            <strong>IN NO EVENT WILL WE OR OUR DIRECTORS, EMPLOYEES, CONTRACTORS, OR AGENTS BE LIABLE TO YOU OR ANY THIRD PARTY</strong> FOR ANY DIRECT, INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, SPECIAL, OR PUNITIVE DAMAGES, INCLUDING LOST PROFIT, LOST REVENUE, LOSS OF DATA, OR OTHER DAMAGES ARISING FROM YOUR USE OF THE SERVICES, EVEN IF WE HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+          </div>
+          <p class="ls-p">Notwithstanding anything to the contrary contained herein, our liability to you for any cause whatsoever will at all times be limited to the amount paid, if any, by you to us during the <strong>six (6) month period</strong> prior to any cause of action arising.</p>
+        </div>
+
+        <div class="legal-section" id="t9">
+          <h2 class="ls-h2"><span class="sn">09</span> Indemnification</h2>
+          <p class="ls-p">You agree to defend, indemnify, and hold us harmless, including our affiliates and all of our respective officers, agents, partners, and employees, from and against any loss, damage, liability, claim, or demand, including reasonable attorneys' fees and expenses, made by any third party due to or arising out of:</p>
+          <ul class="ls-ul">
+            <li>Your use of the Services</li>
+            <li>Breach of these Terms</li>
+            <li>Your violation of the rights of a third party, including intellectual property or privacy rights</li>
+            <li>Any data, idea, or content you submit to the platform that you did not have the right to submit</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="t10">
+          <h2 class="ls-h2"><span class="sn">10</span> Term &amp; Termination</h2>
+          <p class="ls-p">These Terms shall remain in full force and effect while you use the Services. We reserve the right to, in our sole discretion and without notice or liability, deny access to and use of the Services (including suspending or terminating accounts) to any person for any reason, including without limitation for breach of any representation, warranty, or covenant contained in these Terms or of any applicable law or regulation.</p>
+          <p class="ls-p">Upon termination, your right to use the Services will immediately cease. Sections relating to Intellectual Property, Disclaimers, Limitation of Liability, Indemnification, and Governing Law shall survive termination.</p>
+        </div>
+
+        <div class="legal-section" id="t11">
+          <h2 class="ls-h2"><span class="sn">11</span> Governing Law &amp; Jurisdiction</h2>
+          <p class="ls-p">These Terms and your use of the Services shall be governed by and construed in accordance with the <strong>laws of India</strong>.</p>
+          <p class="ls-p">Any dispute, controversy, or claim arising out of, relating to, or in connection with these Terms, or the breach, termination, or validity thereof, shall be subject to the exclusive jurisdiction of the competent courts located in <strong>Chandigarh, India</strong>, and you hereby irrevocably consent to the jurisdiction of such courts.</p>
+        </div>
+
+        <div class="legal-section" id="t12">
+          <h2 class="ls-h2"><span class="sn">12</span> Contact Us</h2>
+          <p class="ls-p">In order to resolve a complaint regarding the Services or to receive further information, please contact us at:</p>
+          <div class="ls-callout">
+            <strong>StartiqosAI</strong><br>
+            Chandigarh, India<br>
+            📧 info@StartiqosAI.com<br>
+            📞 +91 98165 90925<br>
+            🌐 StartiqosAI
+          </div>
+          <p class="ls-p" style="font-size:.8rem;color:var(--dim);font-style:italic;">Copyright © 2026 StartiqosAI. All rights reserved. These Terms are governed by the laws of India.</p>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: PRIVACY POLICY ═══ -->
+  <div class="legal-page" id="page-privacy">
+    <div class="legal-hero rv">
+      <div class="legal-badge">🔒 Legal Documents</div>
+      <h1 class="legal-h1">Privacy Policy</h1>
+      <div class="legal-meta">Last Updated: 21 June 2026 &nbsp;·&nbsp; Version 1.1 &nbsp;·&nbsp; StartiqosAI</div>
+      <p class="legal-sub">This Privacy Policy explains what personal information we collect, how we use and disclose that data, and your choices concerning our data practices. Please review carefully before using StartiqosAI.</p>
+    </div>
+    <div class="legal-body">
+      <aside class="toc-wrap">
+        <div class="toc-title">Contents</div>
+        <nav class="toc-list" id="toc-privacy"></nav>
+      </aside>
+      <main class="legal-card rv d1">
+
+        <div class="legal-section" id="p1">
+          <h2 class="ls-h2"><span class="sn">01</span> Personal Information We Collect</h2>
+          <h3 class="ls-h3">Information You Provide</h3>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Category</th><th>What It Includes</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Account Information</strong></td><td>Name, email address, phone number, password, and chosen role (founder, talent/expert, student)</td></tr>
+                <tr><td><strong>Startup &amp; Idea Information</strong></td><td>Your startup idea, goals, business descriptions, roadmap inputs, MVP details, and execution plans you enter into the platform</td></tr>
+                <tr><td><strong>AI Agent Output Data</strong></td><td>Roadmaps, MVP definitions, landing page drafts, market entry plans, risk reports, and progress-tracking data generated by our AI agents based on your inputs</td></tr>
+                <tr><td><strong>Talent &amp; Expert Information</strong></td><td>Skills, experience, service descriptions, availability, portfolio links, and booking preferences</td></tr>
+                <tr><td><strong>Student &amp; Internship Information</strong></td><td>Academic background, skills, resume details, and internship/job preferences</td></tr>
+                <tr><td><strong>Payment Information</strong></td><td>Billing name and transaction details handled by our third-party payment processor — we do not store your card details</td></tr>
+                <tr><td><strong>Communication Information</strong></td><td>Messages, support requests, feedback, and the contents of any correspondence you send us</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 class="ls-h3">Information We Collect Automatically</h3>
+          <p class="ls-p">When you visit, use, and interact with the Site, we automatically receive certain Technical Information, including:</p>
+          <ul class="ls-ul">
+            <li><strong>Log data</strong> — IP address, browser type and settings, date/time of requests, and how you interacted with the Site</li>
+            <li><strong>Device information</strong> — device name, operating system, and browser</li>
+            <li><strong>Usage information</strong> — features used, pages viewed, actions taken, and session frequency/duration</li>
+            <li><strong>Cookies</strong> — see our Cookie Policy for full details</li>
+          </ul>
+          <h3 class="ls-h3">Cookies Summary</h3>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Cookie Type</th><th>Purpose</th><th>Typical Duration</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Session cookies</strong></td><td>Keep you logged in during your visit; remember in-progress roadmap/agent state</td><td>Expire when you close your browser or log out</td></tr>
+                <tr><td><strong>Persistent cookies</strong></td><td>Remember preferences across visits</td><td>Set period defined by the cookie issuer</td></tr>
+                <tr><td><strong>Analytics cookies</strong></td><td>Understand usage patterns and improve the Services</td><td>Varies by provider</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="legal-section" id="p2">
+          <h2 class="ls-h2"><span class="sn">02</span> How We Use Personal Information</h2>
+          <ul class="ls-ul">
+            <li>To provide and administer access to the Services, including generating roadmaps, MVP definitions, landing pages, market entry plans, risk reports, and progress tracking through our AI agents</li>
+            <li>To create, manage, and authenticate your account</li>
+            <li>To match founders with talent, experts, advisors, or internship opportunities</li>
+            <li>To process bookings and expert session requests</li>
+            <li>To respond to your inquiries, comments, feedback, or support requests</li>
+            <li>To send administrative information, such as updates to our terms or policies</li>
+            <li>To analyze how you interact with the Services and improve their content and functionality</li>
+            <li>To develop new programs, agents, and features</li>
+            <li>To prevent fraud, abuse, or misuse of the Services and secure our systems</li>
+            <li>To comply with legal obligations and protect our rights and the safety of our users</li>
+          </ul>
+          <p class="ls-p">We may aggregate personal information (stripped of direct identifiers) to analyze the effectiveness of our Services, improve our AI agents, and develop new features. <strong>We do not use your personal data for automated decision-making that produces legal or similarly significant effects on you, and we do not profile users for third-party advertising purposes.</strong></p>
+        </div>
+
+        <div class="legal-section" id="p3">
+          <h2 class="ls-h2"><span class="sn">03</span> AI Agents &amp; Your Data</h2>
+          <p class="ls-p">Our platform uses AI agents (including the Roadmap Generator, MVP Definition agent, Market Entry Plan agent, Risk Detection agent, and Progress Tracker) to process the information you enter and generate outputs.</p>
+          <ul class="ls-ul">
+            <li>Your inputs are sent to our AI infrastructure providers solely to generate the outputs you request</li>
+            <li>We may use anonymized, aggregated inputs/outputs to improve our agents and platform quality</li>
+            <li>We <strong>do not</strong> use your identifiable startup or personal data to train third-party or our own AI models without your explicit consent</li>
+            <li>AI-generated outputs are provided for informational and guidance purposes only and do not constitute legal, financial, investment, or professional advice</li>
+            <li>The methodology, workflow sequencing, and agent design are proprietary to StartiqosAI</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="p4">
+          <h2 class="ls-h2"><span class="sn">04</span> Data Storage &amp; Infrastructure</h2>
+          <p class="ls-p">We store and manage personal information using <strong>Supabase</strong>, a third-party backend-as-a-service and database provider.</p>
+          <ul class="ls-ul">
+            <li>Supabase provides our database, authentication, and file storage infrastructure</li>
+            <li>Data stored via Supabase is encrypted in transit (HTTPS/TLS) and, where supported, encrypted at rest</li>
+            <li>Supabase acts as our data processor/sub-processor and only accesses data as necessary to provide hosting services — it does not independently use your data for its own purposes</li>
+            <li>Depending on the hosting region selected for our Supabase project, data may be stored and processed on servers located outside India (see Section 14, International Data Transfers)</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="p5">
+          <h2 class="ls-h2"><span class="sn">05</span> Sharing &amp; Disclosure</h2>
+          <p class="ls-p">We do not sell or rent your personal information to third-party data vendors or marketing companies. We may share personal information in the following circumstances:</p>
+          <ul class="ls-ul">
+            <li><strong>Vendors and service providers</strong> — including Supabase, AI model/infrastructure providers, email delivery services, and analytics providers, each bound by confidentiality and data-handling obligations</li>
+            <li><strong>Expert and talent network</strong> — if you book an expert/advisor, relevant profile and booking details are shared with that person to fulfil the engagement</li>
+            <li><strong>Student and internship matching</strong> — if you apply for a role, your relevant profile details are shared with the startup/company offering the opportunity</li>
+            <li><strong>Legal requirements</strong> — where required by Indian law, a court order, or a government authority, or to protect our rights, prevent fraud, or protect user safety</li>
+            <li><strong>Business transfers</strong> — if StartiqosAI merges, is acquired, or transfers operations, personal information may be transferred as part of that transaction, with notice to you beforehand</li>
+            <li><strong>With your consent</strong> — we may disclose information at your request or direction</li>
+          </ul>
+          <h3 class="ls-h3">Categories, Sources, Use, and Disclosure</h3>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Category</th><th>Source</th><th>Use</th><th>Disclosure</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Account Information</strong></td><td>Directly from you</td><td>Authentication, account management</td><td>Supabase; email/communication service providers</td></tr>
+                <tr><td><strong>Startup &amp; Idea Information</strong></td><td>Directly from you</td><td>Generating roadmaps, MVP definitions, execution plans</td><td>Supabase; AI infrastructure providers strictly to generate your requested outputs</td></tr>
+                <tr><td><strong>AI Agent Output Data</strong></td><td>Generated by our agents</td><td>Delivered back to you; anonymized versions may improve our agents</td><td>Supabase; not shared with other users without your action</td></tr>
+                <tr><td><strong>Talent &amp; Expert Information</strong></td><td>Directly from you</td><td>Matching with founders/companies, managing bookings</td><td>Founders/companies you engage with; Supabase</td></tr>
+                <tr><td><strong>Payment Information</strong></td><td>Collected by our third-party payment processor</td><td>Processing transactions</td><td>Held by the payment processor; we do not store full card details</td></tr>
+                <tr><td><strong>Technical Information</strong></td><td>Collected automatically</td><td>Analytics, security, fraud prevention</td><td>Analytics providers; Supabase</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="legal-section" id="p6">
+          <h2 class="ls-h2"><span class="sn">06</span> Confidentiality, NDAs &amp; Service Delivery</h2>
+          <p class="ls-p">When a founder or company registers on our platform, StartiqosAI may enter into a separate <strong>Non-Disclosure Agreement (NDA)</strong> with that company to protect the confidentiality of their startup idea, business information, and any proprietary materials shared with us.</p>
+          <p class="ls-p">All Services available through our platform are provided directly by the StartiqosAI team and are built, hosted, and delivered entirely within our own operating system. We do not outsource delivery of these Services to unaffiliated third-party agencies or freelancers.</p>
+        </div>
+
+        <div class="legal-section" id="p7">
+          <h2 class="ls-h2"><span class="sn">07</span> Payments</h2>
+          <p class="ls-p">We may offer paid subscription tiers on our platform. Payment processing is handled by a third-party payment processor in accordance with industry security standards. <strong>We do not store or collect your full payment card details.</strong></p>
+        </div>
+
+        <div class="legal-section" id="p8">
+          <h2 class="ls-h2"><span class="sn">08</span> Data Retention</h2>
+          <p class="ls-p">We retain personal information only as long as necessary for the purposes described in this policy, or as required by law.</p>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Type of Data</th><th>Retention Period</th></tr></thead>
+              <tbody>
+                <tr><td>Active account data</td><td>While your account is active</td></tr>
+                <tr><td>Deleted account data</td><td>Deleted within 30 days of account deletion</td></tr>
+                <tr><td>Startup/idea inputs and AI agent outputs</td><td>12 months; anonymized aggregates may be retained up to 36 months</td></tr>
+                <tr><td>Booking and session records</td><td>12 months after the booking date</td></tr>
+                <tr><td>Security and access logs</td><td>30 days</td></tr>
+                <tr><td>Marketing consent records</td><td>Until you unsubscribe or withdraw consent</td></tr>
+                <tr><td>Support communications</td><td>12 months after the request is resolved</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ls-p">In accordance with the Digital Personal Data Protection Act, 2023 (DPDP Act), we erase personal data once the relevant purpose is no longer being served or upon withdrawal of consent, unless retention is required by law.</p>
+        </div>
+
+        <div class="legal-section" id="p9">
+          <h2 class="ls-h2"><span class="sn">09</span> Your Rights</h2>
+          <p class="ls-p">You may exercise the following rights by emailing <strong>info@StartiqosAI.com</strong> or calling <strong>+91 98165 90925</strong>. We will respond within 30 days.</p>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Right</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Right to access (§ 11, DPDP Act)</strong></td><td>Request a summary of personal data we hold and how it is processed</td></tr>
+                <tr><td><strong>Right to correction &amp; erasure (§ 12, DPDP Act)</strong></td><td>Request correction of inaccurate data or deletion of your personal data</td></tr>
+                <tr><td><strong>Right to grievance redressal (§ 13, DPDP Act)</strong></td><td>Raise a complaint with our Grievance Officer</td></tr>
+                <tr><td><strong>Right to nominate (§ 14, DPDP Act)</strong></td><td>Nominate another individual to exercise your rights in the event of death/incapacity</td></tr>
+                <tr><td><strong>Right to withdraw consent (§ 6(4)–(6), DPDP Act)</strong></td><td>Withdraw consent at any time through the same channel it was given</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ls-p">If unsatisfied with our response, you may file a complaint with the <strong>Data Protection Board of India</strong> under § 27 of the DPDP Act.</p>
+        </div>
+
+        <div class="legal-section" id="p10">
+          <h2 class="ls-h2"><span class="sn">10</span> Your Duties as a Data Principal</h2>
+          <p class="ls-p">When providing personal data under the DPDP Act (§ 15), you agree not to:</p>
+          <ul class="ls-ul">
+            <li>Impersonate another person</li>
+            <li>Suppress material information</li>
+            <li>Register a false or frivolous grievance with us or the Data Protection Board</li>
+            <li>Provide anything other than verifiably authentic information when exercising correction/erasure rights</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="p11">
+          <h2 class="ls-h2"><span class="sn">11</span> Children &amp; Student Users</h2>
+          <p class="ls-p">Our platform is intended for users aged <strong>18 and above</strong>. Our student/internship features are open only to users 18 or older. Under § 9 of the DPDP Act, we do not knowingly process personal data of anyone under 18 without verifiable parental/guardian consent, and we do not track or behaviorally monitor minors.</p>
+          <p class="ls-p">If you believe someone under 18 has submitted personal information, contact us at <strong>info@StartiqosAI.com</strong> and we will delete it promptly.</p>
+        </div>
+
+        <div class="legal-section" id="p12">
+          <h2 class="ls-h2"><span class="sn">12</span> Security</h2>
+          <p class="ls-p">We implement reasonable technical and organizational measures as required by § 8(5) of the DPDP Act, including:</p>
+          <ul class="ls-ul">
+            <li>Encrypted data transmission (HTTPS) for data in transit</li>
+            <li>Secure authentication and role-based access controls via Supabase's built-in authentication and row-level security features</li>
+            <li>Regular security reviews</li>
+            <li>Confidentiality obligations for anyone who accesses personal data</li>
+          </ul>
+          <div class="ls-callout">
+            <strong>Breach notification:</strong> In the event of a personal data breach likely to result in risk to your rights, we will notify the Data Protection Board of India and affected individuals in accordance with § 8(6) of the DPDP Act, without undue delay.
+          </div>
+        </div>
+
+        <div class="legal-section" id="p13">
+          <h2 class="ls-h2"><span class="sn">13</span> Links to Third-Party Sites</h2>
+          <p class="ls-p">Our Services may link to third-party websites not operated by us. We are not responsible for the content or privacy practices of those sites. Review their policies independently.</p>
+        </div>
+
+        <div class="legal-section" id="p14">
+          <h2 class="ls-h2"><span class="sn">14</span> International Data Transfers</h2>
+          <p class="ls-p">We operate from India. Some of our service providers — including Supabase, AI infrastructure providers, and analytics tools — may store or process data on servers located outside India. Where personal data is transferred outside India, we ensure such transfers comply with <strong>§ 16 of the DPDP Act</strong> and that appropriate safeguards are in place.</p>
+        </div>
+
+        <div class="legal-section" id="p15">
+          <h2 class="ls-h2"><span class="sn">15</span> Language Accessibility</h2>
+          <p class="ls-p">In accordance with § 6(3) of the DPDP Act, you may request a copy of this Privacy Policy or any consent notice in any language listed in the Eighth Schedule to the Constitution of India by contacting <strong>info@StartiqosAI.com</strong>.</p>
+        </div>
+
+        <div class="legal-section" id="p16">
+          <h2 class="ls-h2"><span class="sn">16</span> Changes to This Policy</h2>
+          <ul class="ls-ul">
+            <li>We will update the "Last Updated" date and version number above</li>
+            <li>For significant changes, we will notify you by email or an in-platform notice</li>
+            <li>Continued use of the Services after changes are posted means you accept the updated policy</li>
+          </ul>
+        </div>
+
+        <div class="legal-section" id="p17">
+          <h2 class="ls-h2"><span class="sn">17</span> Contact Us</h2>
+          <div class="ls-callout">
+            📧 info@StartiqosAI.com<br>📞 +91 98165 90925<br>🌐 StartiqosAI<br>📍 Chandigarh, India
+          </div>
+          <p class="ls-p" style="font-size:.8rem;color:var(--dim);font-style:italic;">Copyright © 2026 StartiqosAI. All rights reserved. This Privacy Policy is governed by the laws of India.</p>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══ PAGE: COOKIE POLICY ═══ -->
+  <div class="legal-page" id="page-cookies">
+    <div class="legal-hero rv">
+      <div class="legal-badge">🍪 Legal Documents</div>
+      <h1 class="legal-h1">Cookie Policy</h1>
+      <div class="legal-meta">Last Updated: 21 June 2026 &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; StartiqosAI</div>
+      <p class="legal-sub">This Cookie Policy explains what cookies are, what types of cookies StartiqosAI uses, why we use them, how long they last, and how you can control or manage your cookie preferences when using StartiqosAI.</p>
+    </div>
+    <div class="legal-body">
+      <aside class="toc-wrap">
+        <div class="toc-title">Contents</div>
+        <nav class="toc-list" id="toc-cookies"></nav>
+      </aside>
+      <main class="legal-card rv d1">
+
+        <div class="legal-section" id="c1">
+          <h2 class="ls-h2"><span class="sn">01</span> About This Policy</h2>
+          <p class="ls-p">This Cookie Policy explains how <strong>StartiqosAI</strong> uses cookies and similar tracking technologies (collectively, "cookies") on <strong>StartiqosAI</strong> and any associated subdomains.</p>
+          <p class="ls-p">It is designed primarily around India's <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong>, and follows general international cookie-consent good practice — including clear categories, equal-prominence accept/reject, and honoring browser opt-out signals. It should be read together with our Privacy Policy.</p>
+        </div>
+
+        <div class="legal-section" id="c2">
+          <h2 class="ls-h2"><span class="sn">02</span> What Are Cookies?</h2>
+          <p class="ls-p">Cookies are small text files placed on your device by your browser when you visit the Site. They let the Site recognize your device on later visits, remember choices, and collect aggregate usage information.</p>
+          <p class="ls-p">We also use comparable technologies — <strong>localStorage</strong>, <strong>sessionStorage</strong>, and authentication tokens — and treat them under this policy the same way as cookies.</p>
+          <p class="ls-p">Cookies may be <strong>first-party</strong> (set by StartiqosAI) or <strong>third-party</strong> (set by a service we embed, such as Supabase). They may be <strong>session cookies</strong> (deleted when you close the browser) or <strong>persistent cookies</strong> (retained for a defined period).</p>
+        </div>
+
+        <div class="legal-section" id="c3">
+          <h2 class="ls-h2"><span class="sn">03</span> Categories of Cookies We Use</h2>
+          <h3 class="ls-h3">3.1 Strictly Necessary</h3>
+          <p class="ls-p">Required to deliver the Site, authenticate you, maintain your login session with our AI agents and roadmap tools, prevent fraud, and record your cookie consent choice. These cannot be disabled without breaking core functionality.</p>
+          <div class="ls-callout"><strong>Legal basis:</strong> Necessary to provide the service you've requested; no separate consent is required for this category.</div>
+          <h3 class="ls-h3">3.2 Functional</h3>
+          <p class="ls-p">Remember preferences you set (such as theme, or in-progress roadmap/agent state) so the Site behaves consistently across visits. Disabling these will not break the Site, but you may need to re-set preferences each visit.</p>
+          <div class="ls-callout"><strong>Legal basis:</strong> Your consent.</div>
+          <h3 class="ls-h3">3.3 Analytics &amp; Performance</h3>
+          <p class="ls-p">Would help us understand, in aggregate, how visitors use the Site (page views, navigation paths, performance) so we can improve it. <strong>We do not currently use any analytics provider.</strong> This category exists to govern any future use and will only be activated after you opt in.</p>
+          <div class="ls-callout"><strong>Legal basis:</strong> Your consent — not currently active.</div>
+          <h3 class="ls-h3">3.4 Marketing</h3>
+          <p class="ls-p">Would be used to measure campaign effectiveness or tailor advertising. <strong>We do not currently set any marketing cookies.</strong> This toggle pre-emptively governs any future use.</p>
+          <div class="ls-callout"><strong>Legal basis:</strong> Your consent — not currently active.</div>
+        </div>
+
+        <div class="legal-section" id="c4">
+          <h2 class="ls-h2"><span class="sn">04</span> Cookies Inventory</h2>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Cookie / Storage Key</th><th>Category</th><th>Purpose</th><th>Provider</th><th>Retention</th><th>Legal Basis</th></tr></thead>
+              <tbody>
+                <tr><td><strong>StartiqosAI-cookie-consent</strong></td><td>Strictly Necessary</td><td>Stores your cookie consent choices and the policy version/timestamp you consented to</td><td>StartiqosAI (first-party, localStorage)</td><td>Until cleared or policy version changes</td><td>Necessary to record consent</td></tr>
+                <tr><td><strong>Authentication session token/cookie</strong></td><td>Strictly Necessary</td><td>Maintains your logged-in session and authorizes access to your account, roadmaps, and AI agent outputs</td><td>Supabase (on our behalf)</td><td>Session, up to 7 days</td><td>Necessary to provide the Service</td></tr>
+                <tr><td><strong>StartiqosAI-theme</strong></td><td>Functional</td><td>Remembers your display/theme preference between visits</td><td>StartiqosAI (first-party, localStorage)</td><td>Until cleared</td><td>Consent</td></tr>
+                <tr><td><strong>Analytics cookies</strong></td><td>Analytics &amp; Performance</td><td>Reserved for future use measuring aggregate Site usage. Not set unless you opt in</td><td>Not currently in use</td><td>N/A</td><td>Consent (not yet active)</td></tr>
+                <tr><td><strong>Marketing cookies</strong></td><td>Marketing</td><td>Reserved for future campaign/attribution use. Not set unless you opt in</td><td>Not currently in use</td><td>N/A</td><td>Consent (not yet active)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="legal-section" id="c5">
+          <h2 class="ls-h2"><span class="sn">05</span> International Data Transfers</h2>
+          <p class="ls-p">StartiqosAI operates from India. Our processors — including <strong>Supabase</strong> (database/authentication/storage) and any AI infrastructure providers — may store or process data on servers located outside India, depending on the hosting region configured for our project.</p>
+          <p class="ls-p">Where personal data is transferred outside India, we take reasonable steps to ensure adequate protections are in place, consistent with <strong>§ 16 of the DPDP Act</strong>. Further detail on our processors is available on request at <strong>info@StartiqosAI.com</strong>.</p>
+        </div>
+
+        <div class="legal-section" id="c6">
+          <h2 class="ls-h2"><span class="sn">06</span> Your Choices &amp; How to Control Cookies</h2>
+          <p class="ls-p">You are in control. You can:</p>
+          <ul class="ls-ul">
+            <li><strong>Accept, reject, or customize</strong> cookie categories using the cookie banner shown on your first visit. "Reject All" is given equal prominence to "Accept All."</li>
+            <li><strong>Change your mind at any time</strong> via the "Cookie Preferences" link in the Site footer.</li>
+            <li><strong>Send a Global Privacy Control (GPC) signal</strong> from a supporting browser — we honor it as an opt-out and automatically decline all non-essential cookies.</li>
+            <li><strong>Use your browser settings</strong> to block or delete cookies entirely (Chrome, Firefox, Safari, Edge each provide instructions in their help sections).</li>
+          </ul>
+          <p class="ls-p">Withdrawing consent is as easy as granting it. Withdrawal does not affect the lawfulness of any processing carried out before withdrawal.</p>
+        </div>
+
+        <div class="legal-section" id="c7">
+          <h2 class="ls-h2"><span class="sn">07</span> Your Rights</h2>
+          <div class="ls-table-wrap">
+            <table class="ls-table">
+              <thead><tr><th>Right</th><th>Description</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Access (§ 11)</strong></td><td>Request a summary of personal data we hold and how it's processed</td></tr>
+                <tr><td><strong>Correction &amp; erasure (§ 12)</strong></td><td>Request correction of inaccurate data, or deletion of your data</td></tr>
+                <tr><td><strong>Grievance redressal (§ 13)</strong></td><td>Raise a complaint with our Grievance Officer</td></tr>
+                <tr><td><strong>Nominate (§ 14)</strong></td><td>Nominate someone to exercise your rights in case of death/incapacity</td></tr>
+                <tr><td><strong>Withdraw consent (§ 6(4)–(6))</strong></td><td>Withdraw consent at any time, with future effect</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ls-p">To exercise any right, contact us using the details in Section 11. We will respond within 30 days. You may also lodge a complaint with the <strong>Data Protection Board of India</strong> under § 27 of the DPDP Act.</p>
+        </div>
+
+        <div class="legal-section" id="c8">
+          <h2 class="ls-h2"><span class="sn">08</span> Children</h2>
+          <p class="ls-p">The Site is not directed at, and we do not knowingly use cookies to profile, children. Under <strong>§ 9 of the DPDP Act</strong>, we do not process the personal data of anyone under 18 without verifiable parental/guardian consent. If you believe a child has provided us data, contact us at <strong>info@StartiqosAI.com</strong> and we will delete it promptly.</p>
+        </div>
+
+        <div class="legal-section" id="c9">
+          <h2 class="ls-h2"><span class="sn">09</span> Do Not Track &amp; Global Privacy Control</h2>
+          <p class="ls-p">There is no industry consensus on the legal effect of the legacy "Do Not Track" browser header, so we do not treat DNT alone as a binding opt-out. We do, however, <strong>honor the Global Privacy Control (GPC) signal</strong>: when detected, we automatically decline all non-essential cookies and record a "gpc-auto-reject" consent decision for audit purposes.</p>
+        </div>
+
+        <div class="legal-section" id="c10">
+          <h2 class="ls-h2"><span class="sn">10</span> Record of Consent &amp; Security</h2>
+          <p class="ls-p">When you make a choice on the cookie banner, we record: (a) the policy version you saw, (b) the categories you accepted or rejected, (c) the method of consent (accept-all, reject-all, custom, or GPC-auto), and (d) a timestamp. This record is stored locally in your browser and is used to demonstrate consent under § 6(4) of the DPDP Act.</p>
+        </div>
+
+        <div class="legal-section" id="c11">
+          <h2 class="ls-h2"><span class="sn">11</span> Contact Us</h2>
+          <div class="ls-callout">
+            📧 info@StartiqosAI.com<br>📞 +91 98165 90925<br>🌐 StartiqosAI<br>📍 Chandigarh, India
+          </div>
+          <p class="ls-p">We will respond within 30 days of receiving your message.</p>
+        </div>
+
+        <div class="legal-section" id="c12">
+          <h2 class="ls-h2"><span class="sn">12</span> Changes to This Policy</h2>
+          <p class="ls-p">We may update this Cookie Policy from time to time as our product evolves or as required by law. Material changes will be highlighted at the top of this page and, where required, we will re-prompt you for consent.</p>
+          <p class="ls-p" style="font-size:.8rem;color:var(--dim);font-style:italic;">Copyright © 2026 StartiqosAI. All rights reserved. This Cookie Policy is governed by the laws of India.</p>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+</div><!-- /legal-wrap -->
+
+<!-- BACK TO TOP -->
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<!-- COPY TOAST -->
+<div class="copy-toast" id="copy-toast">🔗 Link copied to clipboard!</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="pg-foot">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <h3>Start<span>iqosAI</span></h3>
+      <p>The world's first complete AI-powered Startup Operating System. Building smarter startups, one founder at a time.</p>
+    </div>
+    <div class="foot-col">
+      <h4>Platform</h4>
+      <a href="index.html#platform">Startup Intelligence</a>
+      <a href="index.html#platform">Dashboard</a>
+      <a href="index.html#platform">AI Workflows</a>
+    </div>
+    <div class="foot-col">
+      <h4>Company</h4>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="industries.html">Industries</a>
+      <a href="index.html#cta">Careers</a>
+      <a href="index.html#cta">Contact</a>
+    </div>
+    <div class="foot-col">
+      <h4>Resources</h4>
+      <a href="index.html#insights">Blogs</a>
+      <a href="index.html#insights">Case Studies</a>
+      <a href="index.html#insights">Insights</a>
+    </div>
+    <div class="foot-col">
+      <h4>Legal</h4>
+      <span onclick="switchPage('terms')">Terms of Service</span>
+      <span onclick="switchPage('privacy')">Privacy Policy</span>
+      <span onclick="switchPage('cookies')">Cookie Policy</span>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span class="foot-copy">© 2026 StartiqosAI. All rights reserved. Governed by the laws of India.</span>
+    <div class="foot-legal-links">
+      <a href="javascript:void(0)" onclick="switchPage('terms')">Terms</a>
+      <a href="javascript:void(0)" onclick="switchPage('privacy')">Privacy</a>
+      <a href="javascript:void(0)" onclick="switchPage('cookies')">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+/* ── BOOK DEMO MODAL ── */
+const bdmOv = document.getElementById('bdm-ov');
+const bdmX  = document.getElementById('bdm-x');
+const bdmFw = document.getElementById('bdm-fw');
+const bdmOk = document.getElementById('bdm-ok');
+const bdmSub = document.getElementById('bdm-sub');
+function openDemo(){ bdmOv.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeDemo(){ bdmOv.classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('book-demo-btn')?.addEventListener('click', openDemo);
+document.getElementById('bdemo-mob')?.addEventListener('click', openDemo);
+bdmX?.addEventListener('click', closeDemo);
+bdmOv?.addEventListener('click', e=>{ if(e.target===bdmOv) closeDemo(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeDemo(); });
+bdmSub?.addEventListener('click', ()=>{
+  const p = document.getElementById('bdm-priv');
+  if(!p?.checked){ p.style.outline='2px solid #ff2d6b'; return; }
+  bdmFw.style.display='none'; bdmOk.style.display='block';
+  setTimeout(closeDemo, 3000);
+});
+
+/* ── NAVBAR HAM ── */
+const ham = document.getElementById('nav-ham');
+const mob = document.getElementById('nav-mob');
+ham?.addEventListener('click', ()=>{ ham.classList.toggle('open'); mob.classList.toggle('open'); });
+
+/* ── PAGE SWITCHER ── */
+const tocDefs = {
+  terms: [
+    ['t1','Acceptance of Terms'],['t2','Provision of Services'],['t3','Acceptable Use'],
+    ['t4','User Accounts & Security'],['t5','Intellectual Property'],['t6','Fees & Payment'],
+    ['t7','Disclaimer of Warranties'],['t8','Limitation of Liability'],['t9','Indemnification'],
+    ['t10','Term & Termination'],['t11','Governing Law'],['t12','Contact Us']
+  ],
+  privacy: [
+    ['p1','Personal Information'],['p2','How We Use Data'],['p3','AI Agents & Data'],
+    ['p4','Data Storage'],['p5','Sharing & Disclosure'],['p6','Confidentiality & NDAs'],
+    ['p7','Payments'],['p8','Data Retention'],['p9','Your Rights'],['p10','Your Duties'],
+    ['p11','Children & Students'],['p12','Security'],['p13','Third-Party Links'],
+    ['p14','International Transfers'],['p15','Language Accessibility'],['p16','Policy Changes'],['p17','Contact Us']
+  ],
+  cookies: [
+    ['c1','About This Policy'],['c2','What Are Cookies?'],['c3','Cookie Categories'],
+    ['c4','Cookies Inventory'],['c5','International Transfers'],['c6','Your Choices'],
+    ['c7','Your Rights'],['c8','Children'],['c9','Do Not Track & GPC'],
+    ['c10','Record of Consent'],['c11','Contact Us'],['c12','Policy Changes']
+  ]
+};
+
+function buildTOC(page) {
+  const items = tocDefs[page];
+  const nav = document.getElementById('toc-' + page);
+  if (!nav || nav.innerHTML !== '') return;
+  nav.innerHTML = items.map((item, i) =>
+    `<div class="toc-item" data-target="${item[0]}" onclick="scrollToSection('${item[0]}','${page}')">
+      <span class="toc-num">${String(i+1).padStart(2,'0')}</span>
+      <span>${item[1]}</span>
+    </div>`
+  ).join('');
+}
+
+function scrollToSection(id, page) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function switchPage(name) {
+  document.querySelectorAll('.legal-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  const pg = document.getElementById('page-' + name);
+  if (pg) { pg.classList.add('active'); }
+  const tab = document.querySelector(`[data-page="${name}"]`);
+  if (tab) { tab.classList.add('active'); }
+  buildTOC(name);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // re-trigger reveals
+  pg && pg.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+}
+
+window.switchPage = switchPage;
+
+document.querySelectorAll('.page-tab').forEach(tab => {
+  tab.addEventListener('click', () => switchPage(tab.dataset.page));
+});
+
+// Check hash on load
+function loadFromHash() {
+  const hash = window.location.hash.replace('#','');
+  const validPages = ['terms','privacy','cookies'];
+  if (validPages.includes(hash)) switchPage(hash);
+  else buildTOC('terms');
+}
+
+/* ── READING PROGRESS BAR ── */
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  bar.style.width = pct + '%';
+}, { passive: true });
+
+/* ── BACK TO TOP ── */
+const backTop = document.getElementById('back-top');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 400);
+}, { passive: true });
+backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ── ACTIVE SECTION HIGHLIGHT (TOC) ── */
+function updateActiveTOC() {
+  const activePage = document.querySelector('.legal-page.active');
+  if (!activePage) return;
+  const sections = activePage.querySelectorAll('.legal-section[id]');
+  const toc = activePage.querySelector('.toc-list');
+  if (!toc) return;
+  let active = null;
+  sections.forEach(s => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= 120) active = s.id;
+  });
+  if (active) {
+    toc.querySelectorAll('.toc-item').forEach(item => {
+      item.classList.toggle('active', item.dataset.target === active);
+    });
+  }
+}
+window.addEventListener('scroll', updateActiveTOC, { passive: true });
+
+/* ── REVEAL ── */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.06 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ── COPY LINK TO SECTION (dbl-click headings) ── */
+const toast = document.getElementById('copy-toast');
+document.querySelectorAll('.ls-h2').forEach(h => {
+  h.style.cursor = 'pointer';
+  h.title = 'Double-click to copy section link';
+  h.addEventListener('dblclick', () => {
+    const section = h.closest('.legal-section');
+    if (!section) return;
+    const url = window.location.origin + window.location.pathname + '#' + section.id;
+    navigator.clipboard.writeText(url).then(() => {
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+  });
+});
+
+/* INIT */
+loadFromHash();
+</script>
+  <!-- Cookie Consent System -->
+  <script src="cookie-consent.js"></script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>D2C Brands | StartiqosAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;family=Outfit:wght@200;300;400;500;600&amp;family=Orbitron:wght@600;700;900&amp;display=swap" rel="stylesheet"/>
+  <style>
+:root{
+  --ink:#04040a;--ink2:#0a0a14;--card:#0f0f1c;
+  --rose:#ff2d6b;--rose2:#e8255f;--violet:#7c3aed;
+  --rose-fade:rgba(255,45,107,.08);--rose-border:rgba(255,45,107,.18);
+  --white:#fff;--silver:#a8a8b8;--dim:#6b6b80;
+  --mist:rgba(255,255,255,.05);--mist-line:rgba(255,255,255,.07);
+  --font-d:'Playfair Display',Georgia,serif;
+  --font-m:'Orbitron',monospace;
+  --font-b:'Outfit',system-ui,sans-serif;
+  --max:1280px;--nav-h:72px;--g:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.16,1,.3,1);--z-nav:1000;
+  --r:12px;--r-sm:6px;--r-lg:20px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--white);font-family:var(--font-b);font-weight:300;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+a{text-decoration:none;color:inherit;}ul{list-style:none;}
+button{background:none;border:none;cursor:pointer;font-family:var(--font-b);}
+/* ── BG ── */
+.pg-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--ink);}
+.pg-bg::before{content:'';position:absolute;top:-10%;left:-5%;width:65%;height:65%;background:radial-gradient(ellipse at 25% 20%,rgba(255,45,107,.09) 0%,transparent 65%);}
+.pg-bg::after{content:'';position:absolute;bottom:-10%;right:-5%;width:55%;height:55%;background:radial-gradient(ellipse at 75% 80%,rgba(124,58,237,.06) 0%,transparent 60%);}
+.pg-grid{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(255,255,255,.013) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.013) 1px,transparent 1px);background-size:80px 80px;}
+/* ── NAVBAR ── */
+#main-nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;padding:0 var(--g);z-index:var(--z-nav);background:rgba(4,4,10,.92);border-bottom:1px solid var(--mist-line);backdrop-filter:blur(24px);}
+.nav-logo{display:flex;align-items:baseline;}
+.nav-logo-t{font-family:var(--font-m);font-size:1.05rem;font-weight:700;color:var(--white);letter-spacing:.06em;}
+.nav-logo-d{font-family:var(--font-m);font-size:1.05rem;color:var(--rose);}
+.nav-logo-a{font-family:var(--font-m);font-size:1.05rem;color:var(--rose);font-weight:700;}
+.nav-links{display:flex;align-items:center;gap:4px;}
+.nav-links>li{position:relative;}
+.nav-links>li>a,.nav-links>li>span{font-size:.72rem;font-weight:300;color:var(--silver);letter-spacing:.06em;text-transform:uppercase;padding:8px 10px;display:flex;align-items:center;gap:4px;cursor:pointer;white-space:nowrap;position:relative;transition:color .18s;}
+.nav-links>li>a::after,.nav-links>li>span::after{content:'';position:absolute;bottom:0;left:10px;right:10px;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease);}
+.nav-links>li>a:hover,.nav-links>li>span:hover{color:var(--white);}
+.nav-links>li>a:hover::after,.nav-links>li>span:hover::after{transform:scaleX(1);transform-origin:left;}
+.nav-links>li>span.nav-active{color:var(--rose);}
+.nav-links>li>span.nav-active::after{transform:scaleX(1);transform-origin:left;}
+.nav-arrow{font-size:.5rem;opacity:.6;transition:transform .2s;}
+.nav-links>li:hover .nav-arrow{transform:rotate(180deg);}
+.nav-dd{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(-8px);min-width:200px;background:rgba(8,8,15,.97);backdrop-filter:blur(24px);border:1px solid var(--mist-line);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;z-index:calc(var(--z-nav)+1);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.nav-links>li:hover .nav-dd{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);}
+.nav-dd a{display:block;padding:9px 20px;font-size:.75rem;font-weight:300;color:var(--silver);letter-spacing:.05em;text-transform:uppercase;transition:color .18s,background .18s,padding-left .2s;white-space:nowrap;}
+.nav-dd a:hover{color:var(--rose);background:var(--rose-fade);padding-left:26px;}
+.nav-right{display:flex;align-items:center;gap:10px;flex:none;}
+.nav-login{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--silver);border:1px solid rgba(255,255,255,.1);padding:9px 20px;border-radius:4px;transition:color .18s,border-color .18s;}
+.nav-login:hover{color:var(--white);border-color:rgba(255,255,255,.25);}
+.nav-demo{font-size:.72rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--white);background:var(--rose);padding:9px 20px;border-radius:4px;transition:box-shadow .28s;}
+.nav-demo:hover{box-shadow:0 0 40px rgba(255,45,107,.45);}
+.nav-ham{display:none;flex-direction:column;gap:5px;padding:4px;cursor:pointer;}
+.nav-ham span{display:block;width:22px;height:1px;background:var(--white);transition:transform .3s,opacity .3s;}
+.nav-ham.open span:nth-child(1){transform:rotate(45deg) translate(4px,4px);}
+.nav-ham.open span:nth-child(2){opacity:0;}
+.nav-ham.open span:nth-child(3){transform:rotate(-45deg) translate(4px,-4px);}
+.nav-mob{display:none;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(4,4,10,.98);backdrop-filter:blur(24px);border-bottom:1px solid var(--mist-line);padding:28px var(--g);z-index:calc(var(--z-nav)-1);flex-direction:column;max-height:calc(100vh - var(--nav-h));overflow-y:auto;}
+.nav-mob.open{display:flex;}
+.nav-mob>a,.nav-mob .ml{font-size:.95rem;font-weight:300;color:var(--silver);letter-spacing:.06em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--mist-line);transition:color .18s;display:block;}
+.nav-mob>a:hover{color:var(--rose);}
+.nav-mob .ms{border-bottom:1px solid var(--mist-line);}
+.nav-mob .ml{border-bottom:none;color:var(--white);font-weight:400;}
+.nav-mob .mc{padding:0 0 10px 16px;display:flex;flex-direction:column;}
+.nav-mob .mc a{font-size:.8rem;color:var(--silver);padding:6px 0;letter-spacing:.05em;text-transform:uppercase;transition:color .18s;display:block;}
+.nav-mob .mc a:hover{color:var(--rose);}
+.mob-btns{display:flex;gap:10px;margin-top:20px;}
+.mob-btns a,.mob-btns button{flex:1;text-align:center;padding:13px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;cursor:pointer;}
+.mob-login{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,.15);}
+.mob-demo{background:var(--rose);color:var(--white);border:none;}
+@media(max-width:1200px){.nav-links>li>a,.nav-links>li>span{padding:8px 6px;font-size:.65rem;}}
+@media(max-width:1024px){.nav-links,.nav-right{display:none;}.nav-ham{display:flex;}}
+/* ── BREADCRUMB ── */
+.breadcrumb{position:relative;z-index:2;padding:calc(var(--nav-h) + 16px) var(--g) 0;max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--dim);}
+.breadcrumb a{color:var(--dim);transition:color .18s;}
+.breadcrumb a:hover{color:var(--rose);}
+.breadcrumb .sep{opacity:.4;}
+.breadcrumb .cur{color:var(--silver);}
+/* ── CONTAINER ── */
+.container{max-width:var(--max);margin:0 auto;padding:0 var(--g);position:relative;z-index:2;}
+.section{position:relative;z-index:2;padding:80px 0;}
+.tc{text-align:center;}
+/* ── SECTION BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rose-border);border-radius:50px;padding:7px 20px;font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.18em;color:var(--rose);text-transform:uppercase;margin-bottom:20px;}
+/* ── SECTION HEADING ── */
+.sh{font-family:var(--font-d);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:12px;}
+.sh .rose{color:var(--rose);}
+.ss{font-size:.95rem;color:var(--silver);max-width:620px;margin:0 auto;line-height:1.75;font-weight:300;}
+/* ── HERO ── */
+.hero{position:relative;z-index:2;padding:calc(var(--nav-h) + 56px) 0 0;}
+.hero-inner{max-width:var(--max);margin:0 auto;padding:0 var(--g) 64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rose-border);border-radius:50px;padding:6px 16px;font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.16em;color:var(--rose);text-transform:uppercase;margin-bottom:20px;}
+.hero-h1{font-family:var(--font-d);font-size:clamp(2.2rem,4.5vw,3.6rem);font-weight:900;line-height:1.1;margin-bottom:20px;}
+.hero-h1 .rose{color:var(--rose);}
+.hero-p{font-size:clamp(.9rem,1.6vw,1.05rem);color:var(--silver);line-height:1.8;font-weight:300;margin-bottom:32px;max-width:540px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--rose);color:var(--white);padding:14px 32px;border-radius:var(--r-sm);font-size:.82rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:box-shadow .25s,transform .2s;}
+.btn-primary:hover{box-shadow:0 0 40px rgba(255,45,107,.45);transform:translateY(-1px);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);padding:14px 28px;border-radius:var(--r-sm);font-size:.82rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(255,255,255,.15);cursor:pointer;transition:border-color .25s;}
+.btn-outline:hover{border-color:rgba(255,255,255,.35);}
+/* ── HERO DASHBOARD MOCKUP ── */
+.hero-visual{position:relative;}
+.dash-card{background:rgba(15,15,28,.92);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.5);}
+.dash-header{background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.07);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;}
+.dash-title{font-size:.8rem;font-weight:600;color:var(--white);}
+.dash-icons{display:flex;gap:8px;opacity:.5;font-size:.75rem;}
+.dash-body{padding:20px;display:flex;flex-direction:column;gap:16px;}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.dash-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:12px;}
+.dash-stat-label{font-size:.62rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px;}
+.dash-stat-val{font-size:1.3rem;font-weight:700;color:var(--white);}
+.dash-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dash-block{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:14px;}
+.dash-block-title{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.progress-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;gap:8px;}
+.progress-label{font-size:.7rem;color:var(--silver);min-width:80px;}
+.progress-bar-wrap{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;}
+.progress-fill{height:100%;border-radius:2px;background:var(--rose);}
+.progress-pct{font-size:.65rem;color:var(--dim);min-width:30px;text-align:right;}
+.ai-chip{background:rgba(255,45,107,.08);border:1px solid var(--rose-border);border-radius:10px;padding:14px;display:flex;gap:10px;margin-top:8px;}
+.ai-chip-icon{font-size:1.2rem;}
+.ai-chip-label{font-size:.7rem;font-weight:600;color:var(--rose);margin-bottom:4px;}
+.ai-chip-text{font-size:.72rem;color:var(--silver);line-height:1.5;}
+.ai-chip-btn{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:.65rem;font-weight:600;color:var(--rose);letter-spacing:.06em;text-transform:uppercase;}
+/* ── CHALLENGES GRID ── */
+.challenges-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:900px){.challenges-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.challenges-grid{grid-template-columns:1fr;}}
+.ch-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px 24px;transition:border-color .3s,transform .3s;}
+.ch-card:hover{border-color:rgba(255,45,107,.2);transform:translateY(-4px);}
+.ch-icon{font-size:1.6rem;margin-bottom:16px;}
+.ch-title{font-size:.95rem;font-weight:600;color:var(--white);margin-bottom:8px;}
+.ch-desc{font-size:.82rem;color:var(--silver);line-height:1.65;}
+/* ── HOW WE HELP ── */
+.help-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;}
+@media(max-width:1100px){.help-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.help-grid{grid-template-columns:repeat(2,1fr);}}
+.help-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:24px 20px;text-align:center;transition:border-color .3s,transform .3s;}
+.help-card:hover{border-color:rgba(255,45,107,.2);transform:translateY(-4px);}
+.help-icon{font-size:1.5rem;margin-bottom:12px;}
+.help-title{font-size:.82rem;font-weight:600;color:var(--white);margin-bottom:8px;}
+.help-desc{font-size:.75rem;color:var(--silver);line-height:1.6;}
+/* ── WORKFLOW ── */
+.workflow{position:relative;z-index:2;padding:80px 0;}
+.wf-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:52px;}
+.wf-steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,45,107,.3),transparent);z-index:0;}
+@media(max-width:900px){.wf-steps{grid-template-columns:repeat(3,1fr);gap:20px;}.wf-steps::before{display:none;}}
+@media(max-width:500px){.wf-steps{grid-template-columns:1fr;}}
+.wf-step{text-align:center;position:relative;z-index:1;padding:0 12px;}
+.wf-num{width:52px;height:52px;background:linear-gradient(135deg,var(--rose),var(--rose2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-m);font-size:.75rem;font-weight:700;color:var(--white);margin:0 auto 14px;box-shadow:0 0 24px rgba(255,45,107,.3);}
+.wf-icon{font-size:1.3rem;margin-bottom:10px;}
+.wf-title{font-size:.85rem;font-weight:600;color:var(--white);margin-bottom:6px;}
+.wf-desc{font-size:.75rem;color:var(--silver);line-height:1.6;}
+/* ── WHY SECTION ── */
+.why{position:relative;z-index:2;padding:80px 0;}
+.why-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+@media(max-width:900px){.why-inner{grid-template-columns:1fr;}}
+.why-left h2{font-family:var(--font-d);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;line-height:1.2;margin-bottom:16px;}
+.why-left p{font-size:.9rem;color:var(--silver);line-height:1.75;margin-bottom:24px;}
+.why-checks{display:flex;flex-direction:column;gap:10px;}
+.why-check{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--silver);}
+.why-check::before{content:'✓';width:22px;height:22px;min-width:22px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;color:var(--rose);font-weight:700;}
+.why-visual{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.mini-card{background:rgba(15,15,28,.85);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px;}
+.mini-card-title{font-size:.68rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+.mini-dot-row{display:flex;gap:6px;margin-bottom:6px;align-items:center;}
+.mini-dot{width:8px;height:8px;border-radius:50%;background:var(--rose);}
+.mini-dot.done{background:var(--violet);}
+.mini-dot.skip{background:rgba(255,255,255,.15);}
+.mini-label{font-size:.65rem;color:var(--silver);}
+.mini-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-bottom:6px;}
+.mini-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--rose),var(--violet));}
+.ai-insight-mini{background:rgba(255,45,107,.06);border:1px solid var(--rose-border);border-radius:8px;padding:12px;margin-top:8px;}
+.ai-insight-mini .label{font-size:.62rem;font-weight:700;color:var(--rose);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.ai-insight-mini p{font-size:.68rem;color:var(--silver);line-height:1.5;}
+/* ── FEATURES GRID ── */
+.features-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:40px;}
+@media(max-width:1100px){.features-grid{grid-template-columns:repeat(4,1fr);}}
+@media(max-width:700px){.features-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:480px){.features-grid{grid-template-columns:repeat(2,1fr);}}
+.feat-pill{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--silver);transition:border-color .2s;}
+.feat-pill:hover{border-color:rgba(255,45,107,.2);color:var(--white);}
+.feat-pill-icon{font-size:.9rem;opacity:.7;}
+/* ── BENEFITS ── */
+.benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+@media(max-width:900px){.benefits-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.benefits-grid{grid-template-columns:1fr;}}
+.ben-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px 24px;transition:border-color .3s,transform .3s;}
+.ben-card:hover{border-color:rgba(255,45,107,.2);transform:translateY(-4px);}
+.ben-icon{width:48px;height:48px;background:var(--rose-fade);border:1px solid var(--rose-border);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:16px;}
+.ben-title{font-size:.9rem;font-weight:600;color:var(--white);margin-bottom:8px;}
+.ben-desc{font-size:.78rem;color:var(--silver);line-height:1.6;}
+/* ── AUDIENCE ── */
+.audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px;}
+@media(max-width:900px){.audience-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.audience-grid{grid-template-columns:1fr;}}
+.aud-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:24px;display:flex;gap:16px;align-items:flex-start;transition:border-color .3s;}
+.aud-card:hover{border-color:rgba(255,45,107,.2);}
+.aud-icon{font-size:1.4rem;flex-shrink:0;}
+.aud-title{font-size:.88rem;font-weight:600;color:var(--white);margin-bottom:6px;}
+.aud-desc{font-size:.78rem;color:var(--silver);line-height:1.6;}
+/* ── BOOK DEMO CTA ── */
+.cta-section{position:relative;z-index:2;padding:80px 0;}
+.cta-inner{background:linear-gradient(135deg,rgba(124,58,237,.08) 0%,rgba(255,45,107,.06) 100%);border:1px solid rgba(255,45,107,.15);border-radius:20px;padding:60px clamp(24px,4vw,60px);display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:center;position:relative;overflow:hidden;}
+.cta-inner::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,45,107,.1) 0%,transparent 70%);pointer-events:none;border-radius:50%;}
+@media(max-width:900px){.cta-inner{grid-template-columns:1fr;}}
+.cta-rocket{font-size:3rem;margin-bottom:12px;}
+.cta-inner h2{font-family:var(--font-d);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:var(--white);margin-bottom:12px;line-height:1.2;position:relative;z-index:1;}
+.cta-inner h2 .rose{color:var(--rose);}
+.cta-inner p{font-size:.88rem;color:var(--silver);line-height:1.7;position:relative;z-index:1;}
+.demo-form{background:rgba(8,8,15,.6);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:28px;position:relative;z-index:1;backdrop-filter:blur(12px);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+@media(max-width:600px){.form-row{grid-template-columns:1fr;}}
+.form-field{display:flex;flex-direction:column;gap:5px;}
+.form-field label{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);}
+.form-field input,.form-field select,.form-field textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);padding:11px 14px;font-size:.85rem;color:var(--white);outline:none;transition:border-color .2s,box-shadow .2s;font-family:var(--font-b);}
+.form-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a8a8b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-color:rgba(255,255,255,.04);}
+.form-field select option{background:#0f0f1c;color:var(--white);}
+.form-field textarea{resize:vertical;min-height:80px;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--rose-border);box-shadow:0 0 0 3px rgba(255,45,107,.08);}
+.form-field input::placeholder,.form-field textarea::placeholder{color:rgba(255,255,255,.2);}
+.form-submit{width:100%;padding:14px;background:var(--rose);color:var(--white);border:none;border-radius:var(--r-sm);font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,transform .2s;margin-top:4px;}
+.form-submit:hover{box-shadow:0 0 32px rgba(255,45,107,.4);transform:translateY(-1px);}
+.form-success{display:none;text-align:center;padding:20px;}
+.form-success .tick{font-size:2.5rem;margin-bottom:10px;}
+.form-success h3{font-family:var(--font-d);font-size:1.2rem;color:var(--white);margin-bottom:6px;}
+.form-success p{font-size:.82rem;color:var(--silver);}
+.form-privacy{font-size:.7rem;color:rgba(255,255,255,.3);text-align:center;margin-top:8px;}
+.form-privacy a{color:var(--rose);}
+/* ── FOOTER ── */
+.pg-foot{position:relative;z-index:2;background:rgba(0,0,0,.35);border-top:1px solid var(--mist-line);}
+.foot-contact{display:flex;align-items:center;justify-content:center;gap:48px;padding:20px var(--g);border-bottom:1px solid var(--mist-line);flex-wrap:wrap;}
+.foot-contact-item{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--silver);}
+.foot-contact-item .icon{font-size:1rem;color:var(--rose);}
+.foot-copy{text-align:center;padding:20px var(--g);font-size:.75rem;color:rgba(255,255,255,.28);}
+.foot-legal{display:flex;justify-content:center;gap:24px;padding-bottom:20px;flex-wrap:wrap;}
+.foot-legal a{font-size:.72rem;color:var(--dim);transition:color .18s;}
+.foot-legal a:hover{color:var(--rose);}
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease);}
+.rv.in{opacity:1;transform:none;}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}.d4{transition-delay:.28s;}.d5{transition-delay:.35s;}
+/* ── SECTION DIVIDER ── */
+.divider{position:relative;z-index:2;height:1px;background:linear-gradient(90deg,transparent,rgba(255,45,107,.2),transparent);margin:0;}
+/* ── BOOK DEMO MODAL ── */
+.bdm-ov{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;}
+.bdm-ov.open{opacity:1;visibility:visible;}
+.bdm-box{position:relative;width:100%;max-width:560px;background:rgba(8,8,15,.97);border:1px solid var(--rose-border);border-radius:var(--r);padding:48px 44px;box-shadow:0 0 80px rgba(255,45,107,.08),0 30px 80px rgba(0,0,0,.6);transform:translateY(24px) scale(.97);transition:transform .35s var(--ease);max-height:90vh;overflow-y:auto;}
+.bdm-ov.open .bdm-box{transform:translateY(0) scale(1);}
+.bdm-x{position:absolute;top:18px;right:20px;color:rgba(255,255,255,.35);font-size:1.5rem;cursor:pointer;padding:4px 8px;transition:color .2s;line-height:1;}
+.bdm-x:hover{color:var(--rose);}
+.bdm-tag{font-family:var(--font-m);font-size:.58rem;font-weight:700;letter-spacing:.22em;color:var(--rose);text-transform:uppercase;margin-bottom:12px;}
+.bdm-h{font-family:var(--font-d);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--white);margin-bottom:6px;line-height:1.2;}
+.bdm-s{font-size:.82rem;color:var(--silver);margin-bottom:32px;}
+.bdm-f{margin-bottom:16px;}
+.bdm-f label{display:block;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px;}
+.bdm-f input,.bdm-f textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:var(--r-sm);padding:12px 16px;font-size:.88rem;color:var(--white);outline:none;transition:border-color .2s;font-family:var(--font-b);}
+.bdm-f input:focus,.bdm-f textarea:focus{border-color:var(--rose-border);}
+.bdm-f input::placeholder,.bdm-f textarea::placeholder{color:rgba(255,255,255,.2);}
+.bdm-submit{width:100%;padding:15px;background:var(--rose);color:var(--white);border:none;border-radius:var(--r-sm);font-size:.82rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,transform .2s;}
+.bdm-submit:hover{box-shadow:0 0 32px rgba(255,45,107,.4);transform:translateY(-1px);}
+.bdm-ok{text-align:center;padding:20px 0;display:none;}
+.bdm-ok .ck{font-size:2.5rem;margin-bottom:12px;}
+.bdm-ok h3{font-family:var(--font-d);font-size:1.4rem;color:var(--white);margin-bottom:8px;}
+.bdm-ok p{font-size:.85rem;color:var(--silver);}
+@media(max-width:600px){.bdm-box{padding:36px 24px;}}
+  </style>
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="../cookie-consent.css" />
+</head>
+<body>
+<!-- BGs -->
+<div class="pg-bg"></div><div class="pg-grid"></div>
+
+<!-- BOOK DEMO MODAL -->
+<div class="bdm-ov" id="bdm-ov">
+  <div class="bdm-box">
+    <button class="bdm-x" id="bdm-x">&times;</button>
+    <div id="bdm-fw">
+      <div class="bdm-tag">// Request Access</div>
+      <h2 class="bdm-h">Book Your Demo</h2>
+      <p class="bdm-s">Let our team show you what StartiqosAI can unlock for your business.</p>
+      <div class="bdm-f"><label>Full Name</label><input type="text" id="m-name" placeholder="Jane Founder" required></div>
+      <div class="bdm-f"><label>Work Email</label><input type="email" id="m-email" placeholder="jane@company.com" required></div>
+      <div class="bdm-f"><label>Phone Number</label><input type="tel" id="m-phone" placeholder="+91 98165 90925"></div>
+      <div class="bdm-f"><label>Company Name</label><input type="text" id="m-company" placeholder="Acme Corp"></div>
+      <div class="bdm-f"><label>Message</label><textarea id="m-msg" rows="3" placeholder="Tell us about your goals…"></textarea></div>
+      <button class="bdm-submit" id="bdm-sub">Book My Demo →</button>
+      <div class="form-privacy" style="margin-top:12px;">By submitting, you agree to our <a href="../legal.html#privacy">Privacy Policy</a> & <a href="../legal.html#terms">Terms of Service</a>.</div>
+    </div>
+    <div class="bdm-ok" id="bdm-ok"><div class="ck">✦</div><h3>You're booked!</h3><p>Our team will reach out within 24 hours.</p></div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="main-nav">
+  <a href="../index.html" class="nav-logo"><span class="nav-logo-t">Start</span><span class="nav-logo-a">iqosAI</span></a>
+  <button class="nav-ham" id="nav-ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><span>About Us <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="../about.html">Company</a><a href="../about.html#mission">Mission</a><a href="../about.html#vision">Vision</a><a href="../about.html#team">Team</a></div></li>
+    <li><span class="nav-active">Industries <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd">
+        <a href="startups.html">Startups</a><a href="saas.html">SaaS</a>
+        <a href="ecommerce.html">E-Commerce</a><a href="education.html">Education</a>
+        <a href="professional-services.html">Professional Services</a><a href="ai-startups.html">AI Startups</a>
+        <a href="b2b-companies.html">B2B Companies</a><a href="d2c-brands.html">D2C Brands</a>
+        <a href="student-led-ventures.html">Student-led Ventures</a>
+      </div></li>
+    <li><span>Services <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="../services.html">Idea Validation</a><a href="../services.html">Pitch Deck OS</a><a href="../services.html">Founder OS</a><a href="../services.html">Talent OS</a></div></li>
+    <li><span>Resources <span class="nav-arrow">▾</span></span>
+      <div class="nav-dd"><a href="../index.html#insights">Blogs</a><a href="../index.html#insights">Case Studies</a><a href="../index.html#insights">Insights</a></div></li>
+    <li><a href="../index.html#cta">Careers</a></li>
+    <li><a href="../index.html#cta">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="../login.html" class="nav-login">Login</a>
+    <button class="nav-demo" id="nav-demo-btn">Book Demo</button>
+  </div>
+</nav>
+<div id="nav-mob" class="nav-mob">
+  <a href="../index.html">Home</a>
+  <div class="ms"><div class="ml">About Us</div><div class="mc"><a href="../about.html">Company</a><a href="../about.html#mission">Mission</a><a href="../about.html#vision">Vision</a><a href="../about.html#team">Team</a></div></div>
+  <div class="ms"><div class="ml">Industries</div><div class="mc"><a href="startups.html">Startups</a><a href="saas.html">SaaS</a><a href="ecommerce.html">E-Commerce</a><a href="education.html">Education</a><a href="professional-services.html">Professional Services</a><a href="ai-startups.html">AI Startups</a><a href="b2b-companies.html">B2B Companies</a><a href="d2c-brands.html">D2C Brands</a><a href="student-led-ventures.html">Student-led Ventures</a></div></div>
+  <div class="ms"><div class="ml">Services</div><div class="mc"><a href="../services.html">Idea Validation</a><a href="../services.html">Pitch Deck OS</a></div></div>
+  <a href="../index.html#cta">Careers</a><a href="../index.html#cta">Contact Us</a>
+  <div class="mob-btns"><a href="../login.html" class="mob-login">Login</a><button class="mob-demo" id="mob-demo-btn">Book Demo</button></div>
+</div>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb rv">
+  <a href="../index.html">🏠 Home</a>
+  <span class="sep">/</span>
+  <a href="../industries.html">Industries</a>
+  <span class="sep">/</span>
+  <span class="cur">D2C Brands</span>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-inner container">
+    <div class="hero-left rv">
+      <div class="hero-tag">BUILT FOR D2C BRANDS</div>
+      <h1 class="hero-h1"><span>Scale Your Brand</span><br><span class="rose">With Smarter</span><br><span>Growth Systems</span></h1>
+      <p class="hero-p">StartiqosAI helps D2C brands organize content, campaigns, customer acquisition, team coordination, and growth operations through one intelligent operating system built for modern consumer brands.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" id="page-demo-btn">Grow Your Brand →</button>
+        <button class="btn-outline">✦ Explore Solutions</button>
+      </div>
+    </div>
+    <div class="hero-right rv d1">
+      <div class="dash-card">
+        <div class="dash-header">
+          <span class="dash-title">D2C Brand Command Center</span>
+          <span class="dash-icons">🔍 ⊞</span>
+        </div>
+        <div class="dash-body">
+          <div class="dash-stats"><div class="dash-stat">
+      <div class="dash-stat-label">Total Revenue</div>
+      <div class="dash-stat-val">$2.45M</div>
+    </div><div class="dash-stat">
+      <div class="dash-stat-label">New Customers</div>
+      <div class="dash-stat-val">8.6K</div>
+    </div><div class="dash-stat">
+      <div class="dash-stat-label">Orders</div>
+      <div class="dash-stat-val">12.3K</div>
+    </div><div class="dash-stat">
+      <div class="dash-stat-label">ROAS (Blended)</div>
+      <div class="dash-stat-val">4.2x</div>
+    </div></div>
+          <div class="dash-row">
+            <div class="dash-block">
+              <div class="dash-block-title">Progress Overview</div>
+              <div class="progress-item">
+      <span class="progress-label">Paid Ads</span>
+      <div class="progress-bar-wrap"><div class="progress-fill" style="width:46%"></div></div>
+      <span class="progress-pct">46%</span>
+    </div><div class="progress-item">
+      <span class="progress-label">Organic Social</span>
+      <div class="progress-bar-wrap"><div class="progress-fill" style="width:28%"></div></div>
+      <span class="progress-pct">28%</span>
+    </div><div class="progress-item">
+      <span class="progress-label">Email</span>
+      <div class="progress-bar-wrap"><div class="progress-fill" style="width:14%"></div></div>
+      <span class="progress-pct">14%</span>
+    </div><div class="progress-item">
+      <span class="progress-label">Direct</span>
+      <div class="progress-bar-wrap"><div class="progress-fill" style="width:12%"></div></div>
+      <span class="progress-pct">12%</span>
+    </div>
+            </div>
+            <div class="dash-block">
+              <div class="dash-block-title">Activity Status</div>
+              <div class="mini-dot-row"><div class="mini-dot done"></div><span class="mini-label">Completed tasks</span></div>
+              <div class="mini-dot-row"><div class="mini-dot"></div><span class="mini-label">In progress</span></div>
+              <div class="mini-dot-row"><div class="mini-dot skip"></div><span class="mini-label">Upcoming</span></div>
+              <div class="mini-bar" style="margin-top:10px"><div class="mini-bar-fill" style="width:72%"></div></div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:45%"></div></div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:88%"></div></div>
+            </div>
+          </div>
+          <div class="ai-chip">
+            <div class="ai-chip-icon">🤖</div>
+            <div>
+              <div class="ai-chip-label">AI Assistant</div>
+              <div class="ai-chip-text">Optimize campaigns, improve ROAS, and scale customer acquisition.</div>
+              <div class="ai-chip-btn">Ask AI Assistant →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ CHALLENGES ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="tc rv">
+      <h2 class="sh">Challenges Modern <span class='rose'>D2C Brands</span> Face</h2>
+      <p class="ss">The biggest obstacles that limit growth and create operational challenges.</p>
+    </div>
+    <div class="challenges-grid" style="margin-top:44px"><div class="ch-card rv" style="transition-delay:0.00s">
+      <div class="ch-icon">💰</div>
+      <div class="ch-title">Customer Acquisition Costs</div>
+      <div class="ch-desc">Acquiring customers consistently becomes increasingly expensive.</div>
+    </div><div class="ch-card rv" style="transition-delay:0.07s">
+      <div class="ch-icon">📝</div>
+      <div class="ch-title">Content Production Pressure</div>
+      <div class="ch-desc">Maintaining a constant stream of high-quality content across channels is difficult.</div>
+    </div><div class="ch-card rv" style="transition-delay:0.14s">
+      <div class="ch-icon">📢</div>
+      <div class="ch-title">Campaign Coordination</div>
+      <div class="ch-desc">Marketing teams struggle to manage multiple campaigns and initiatives efficiently.</div>
+    </div><div class="ch-card rv" style="transition-delay:0.21s">
+      <div class="ch-icon">📊</div>
+      <div class="ch-title">Growth Visibility</div>
+      <div class="ch-desc">Founders often lack a centralized view of execution and growth activities.</div>
+    </div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ HOW WE HELP ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="tc rv">
+      <h2 class="sh">How We Help <span class='rose'>D2C Brands</span> Scale</h2>
+      <p class="ss">Everything needed to move from challenges to growth.</p>
+    </div>
+    <div class="help-grid" style="margin-top:44px"><div class="help-card rv" style="transition-delay:0.00s">
+      <div class="help-icon">📢</div>
+      <div class="help-title">Campaign Planning</div>
+      <div class="help-desc">Organize marketing campaigns from strategy to execution.</div>
+    </div><div class="help-card rv" style="transition-delay:0.07s">
+      <div class="help-icon">📝</div>
+      <div class="help-title">Content Systems</div>
+      <div class="help-desc">Manage content creation, approval, and publishing workflows.</div>
+    </div><div class="help-card rv" style="transition-delay:0.14s">
+      <div class="help-icon">📈</div>
+      <div class="help-title">Growth Tracking</div>
+      <div class="help-desc">Monitor execution progress and business initiatives.</div>
+    </div><div class="help-card rv" style="transition-delay:0.21s">
+      <div class="help-icon">👥</div>
+      <div class="help-title">Team Management</div>
+      <div class="help-desc">Coordinate marketing, operations, and growth teams effectively.</div>
+    </div><div class="help-card rv" style="transition-delay:0.28s">
+      <div class="help-icon">🎯</div>
+      <div class="help-title">Customer Acquisition Planning</div>
+      <div class="help-desc">Build structured acquisition systems and execution roadmaps.</div>
+    </div><div class="help-card rv" style="transition-delay:0.35s">
+      <div class="help-icon">⚙️</div>
+      <div class="help-title">Brand Operations</div>
+      <div class="help-desc">Centralize planning, collaboration, and operational visibility.</div>
+    </div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ WORKFLOW ═══ -->
+<section class="workflow">
+  <div class="container">
+    <div class="tc rv">
+      <h2 class="sh">A Smarter <span class='rose'>Brand Growth Framework</span></h2>
+      <p class="ss">Structured systems that support consistent growth and execution.</p>
+    </div>
+    <div class="wf-steps"><div class="wf-step rv" style="transition-delay:0.00s">
+      <div class="wf-num">1</div>
+      <div class="wf-title">Analyze Brand Positioning</div>
+      <div class="wf-desc">Understand audience, messaging, and growth opportunities.</div>
+    </div><div class="wf-step rv" style="transition-delay:0.10s">
+      <div class="wf-num">2</div>
+      <div class="wf-title">Plan Campaigns</div>
+      <div class="wf-desc">Create structured marketing and content roadmaps.</div>
+    </div><div class="wf-step rv" style="transition-delay:0.20s">
+      <div class="wf-num">3</div>
+      <div class="wf-title">Coordinate Teams</div>
+      <div class="wf-desc">Align contributors, marketers, and operations.</div>
+    </div><div class="wf-step rv" style="transition-delay:0.30s">
+      <div class="wf-num">4</div>
+      <div class="wf-title">Execute Efficiently</div>
+      <div class="wf-desc">Launch campaigns and manage growth initiatives.</div>
+    </div><div class="wf-step rv" style="transition-delay:0.40s">
+      <div class="wf-num">5</div>
+      <div class="wf-title">Optimize Growth</div>
+      <div class="wf-desc">Continuously improve systems and execution processes.</div>
+    </div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ WHY ═══ -->
+<section class="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="rv">
+        <h2 class="sh" style="font-size:clamp(1.5rem,2.8vw,2.2rem)">Why D2C Brands Choose <span class='rose'>StartiqosAI</span></h2>
+        <p style="font-size:.9rem;color:var(--silver);line-height:1.75;margin:14px 0 24px">We provide the systems, structure, and visibility that help brands execute marketing initiatives, coordinate teams, and grow more effectively.</p>
+        <div class="why-checks"><div class="why-check">Organized growth operations</div><div class="why-check">Better campaign visibility</div><div class="why-check">Structured content systems</div><div class="why-check">Improved team coordination</div><div class="why-check">Centralized execution tracking</div><div class="why-check">Scalable growth frameworks</div></div>
+      </div>
+      <div class="rv d1">
+        <div class="why-visual">
+          <div class="mini-card">
+            <div class="mini-card-title">Execution Roadmap</div>
+            <div class="mini-dot-row"><div class="mini-dot done"></div><span class="mini-label">Discovery</span></div>
+            <div class="mini-dot-row"><div class="mini-dot done"></div><span class="mini-label">Validation</span></div>
+            <div class="mini-dot-row"><div class="mini-dot"></div><span class="mini-label">Build</span></div>
+            <div class="mini-dot-row"><div class="mini-dot skip"></div><span class="mini-label">Launch</span></div>
+            <div class="mini-dot-row"><div class="mini-dot skip"></div><span class="mini-label">Scale</span></div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-card-title">Team Progress</div>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:90%"></div></div>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:65%"></div></div>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:78%"></div></div>
+            <div class="ai-insight-mini">
+              <div class="label">AI Insight</div>
+              <p>Focus on high-impact actions to move your project forward.</p>
+            </div>
+          </div>
+          <div class="mini-card" style="grid-column:1/-1">
+            <div class="mini-card-title">Growth Overview</div>
+            <div class="mini-bar" style="height:6px"><div class="mini-bar-fill" style="width:35%"></div></div>
+            <div class="mini-bar" style="height:6px"><div class="mini-bar-fill" style="width:58%"></div></div>
+            <div class="mini-bar" style="height:6px"><div class="mini-bar-fill" style="width:72%"></div></div>
+            <div class="mini-bar" style="height:6px"><div class="mini-bar-fill" style="width:85%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="tc rv">
+      <h2 class="sh">Built For <span class='rose'>Brand Growth</span></h2>
+      <p class="ss">Everything needed to coordinate growth and execution.</p>
+    </div>
+    <div class="features-grid rv d1"><div class="feat-pill"><span class="feat-pill-icon">📢</span>Campaign Planning</div><div class="feat-pill"><span class="feat-pill-icon">📝</span>Content Workflows</div><div class="feat-pill"><span class="feat-pill-icon">🛒</span>Customer Acquisition</div><div class="feat-pill"><span class="feat-pill-icon">📈</span>Growth Operations</div><div class="feat-pill"><span class="feat-pill-icon">🎯</span>Brand Strategy</div><div class="feat-pill"><span class="feat-pill-icon">✅</span>Execution Tracking</div><div class="feat-pill"><span class="feat-pill-icon">📊</span>Marketing Systems</div><div class="feat-pill"><span class="feat-pill-icon">👥</span>Team Coordination</div><div class="feat-pill"><span class="feat-pill-icon">📱</span>Social Media Planning</div><div class="feat-pill"><span class="feat-pill-icon">📉</span>Performance Monitoring</div><div class="feat-pill"><span class="feat-pill-icon">⚙️</span>Operational Visibility</div><div class="feat-pill"><span class="feat-pill-icon">📋</span>Growth Management</div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ BENEFITS ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="tc rv">
+      <h2 class="sh">Built Around <span class='rose'>Sustainable Brand Growth</span></h2>
+    </div>
+    <div class="benefits-grid" style="margin-top:44px"><div class="ben-card rv" style="transition-delay:0.00s">
+      <div class="ben-icon">❤️</div>
+      <div class="ben-title">Customer-Centric Execution</div>
+      <div class="ben-desc">Build systems that prioritize customer experience and engagement.</div>
+    </div><div class="ben-card rv" style="transition-delay:0.07s">
+      <div class="ben-icon">📋</div>
+      <div class="ben-title">Consistent Content Operations</div>
+      <div class="ben-desc">Maintain structured workflows for content production and publishing.</div>
+    </div><div class="ben-card rv" style="transition-delay:0.14s">
+      <div class="ben-icon">👁️</div>
+      <div class="ben-title">Operational Clarity</div>
+      <div class="ben-desc">Create visibility across campaigns, initiatives, and teams.</div>
+    </div><div class="ben-card rv" style="transition-delay:0.21s">
+      <div class="ben-icon">📈</div>
+      <div class="ben-title">Scalable Growth Systems</div>
+      <div class="ben-desc">Build repeatable frameworks for long-term brand success.</div>
+    </div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ AUDIENCE ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="tc rv">
+      <h2 class="sh">Built For Modern <span class='rose'>Consumer Brands</span></h2>
+    </div>
+    <div class="audience-grid"><div class="aud-card rv" style="transition-delay:0.00s">
+      <div class="aud-icon">🛍️</div>
+      <div class="aud-body">
+        <div class="aud-title">E-Commerce Brands</div>
+        <div class="aud-desc">Manage marketing, content, and growth from one platform.</div>
+      </div>
+    </div><div class="aud-card rv" style="transition-delay:0.07s">
+      <div class="aud-icon">🚀</div>
+      <div class="aud-body">
+        <div class="aud-title">Consumer Product Startups</div>
+        <div class="aud-desc">Coordinate launches, campaigns, and customer acquisition efforts.</div>
+      </div>
+    </div><div class="aud-card rv" style="transition-delay:0.14s">
+      <div class="aud-icon">⭐</div>
+      <div class="aud-body">
+        <div class="aud-title">Lifestyle Brands</div>
+        <div class="aud-desc">Build stronger content systems and growth operations.</div>
+      </div>
+    </div><div class="aud-card rv" style="transition-delay:0.21s">
+      <div class="aud-icon">⚡</div>
+      <div class="aud-body">
+        <div class="aud-title">Digital-First Brands</div>
+        <div class="aud-desc">Scale execution through structured workflows and team alignment.</div>
+      </div>
+    </div></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- ═══ BOOK DEMO + FORM ═══ -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner rv">
+      <div>
+        <div class="cta-rocket">🚀</div>
+        <h2>Ready To Grow Your <span class='rose'>Brand Smarter?</span></h2>
+        <p>Organize campaigns, content, customer acquisition, and growth operations through one intelligent operating system.</p>
+      </div>
+      <div>
+        <div class="demo-form">
+          <div id="page-form-wrap">
+            <div class="form-row">
+              <div class="form-field"><label>Full Name</label><input type="text" id="f-name" placeholder="Jane Smith" required></div>
+              <div class="form-field"><label>Company Name</label><input type="text" id="f-company" placeholder="Acme Corp"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label>Email Address</label><input type="email" id="f-email" placeholder="jane@company.com" required></div>
+              <div class="form-field"><label>Industry</label>
+                <select id="f-industry">
+                  <option value="D2C Brand">D2C Brand</option>
+                  <option>Startup</option><option>SaaS</option><option>E-Commerce</option>
+                  <option>Education / EdTech</option><option>Professional Services</option>
+                  <option>AI Startup</option><option>B2B Company</option><option>D2C Brand</option>
+                  <option>Student-Led Venture</option><option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field"><label>Phone Number</label><input type="tel" id="f-phone" placeholder="+91 98165 90925"></div>
+              <div class="form-field"><label>Team Size</label>
+                <select>
+                  <option>1-5</option><option>6-20</option><option>21-50</option><option>50+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-field" style="margin-bottom:12px"><label>Message</label>
+              <textarea id="f-message" placeholder="Tell us about your goals and challenges…" rows="3"></textarea>
+            </div>
+            <button class="form-submit" id="page-form-submit">Book A Growth Consultation →</button>
+            <div class="form-privacy">By submitting, you agree to our <a href="../legal.html#privacy">Privacy Policy</a> & <a href="../legal.html#terms">Terms of Service</a>.</div>
+          </div>
+          <div class="form-success" id="page-form-ok">
+            <div class="tick">✦</div>
+            <h3>Request Received!</h3>
+            <p>Our team will contact you at <strong>info@StartiqosAI.com</strong> within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="pg-foot">
+  <div class="foot-contact">
+    <div class="foot-contact-item"><span class="icon">✉</span><a href="mailto:info@StartiqosAI.com">info@StartiqosAI.com</a></div>
+    <div class="foot-contact-item"><span class="icon">📞</span><a href="tel:+919816590925">+91 98165 90925</a></div>
+    <div class="foot-contact-item"><span class="icon">🌐</span><a href="https://StartiqosAI" target="_blank">StartiqosAI</a></div>
+  </div>
+  <div class="foot-copy">Helping D2C brands coordinate growth, streamline execution, and scale through AI-powered operating systems.</div>
+  <div class="foot-legal">
+    <a href="../legal.html#privacy">Privacy Policy</a>
+    <a href="../legal.html#terms">Terms of Service</a>
+    <a href="../legal.html#cookies">Cookie Policy</a>
+  </div>
+  <div class="foot-copy" style="padding-top:0;">© 2026 StartiqosAI. All rights reserved.</div>
+</footer>
+
+<script>
+'use strict';
+// Navbar
+const ham=document.getElementById('nav-ham'),mob=document.getElementById('nav-mob');
+ham?.addEventListener('click',()=>{ham.classList.toggle('open');mob.classList.toggle('open');});
+// Reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in');}),{threshold:.07});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// Book Demo Modal
+const ov=document.getElementById('bdm-ov'),bx=document.getElementById('bdm-x');
+const fw=document.getElementById('bdm-fw'),ok=document.getElementById('bdm-ok');
+function openM(){ov.classList.add('open');document.body.style.overflow='hidden';}
+function closeM(){ov.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('nav-demo-btn')?.addEventListener('click',openM);
+document.getElementById('mob-demo-btn')?.addEventListener('click',openM);
+document.getElementById('page-demo-btn')?.addEventListener('click',openM);
+bx?.addEventListener('click',closeM);
+ov?.addEventListener('click',e=>{if(e.target===ov)closeM();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM();});
+// Page form submit
+document.getElementById('page-form-submit')?.addEventListener('click',()=>{
+  const n=document.getElementById('f-name')?.value;
+  const e=document.getElementById('f-email')?.value;
+  if(!n||!e){alert('Please fill in your name and email.');return;}
+  const params={
+    from_name:n,reply_to:e,
+    phone:document.getElementById('f-phone')?.value||'',
+    company:document.getElementById('f-company')?.value||'',
+    industry:document.getElementById('f-industry')?.value||'D2C Brands',
+    message:document.getElementById('f-message')?.value||'',
+    date:new Date().toLocaleDateString(),
+    time:new Date().toLocaleTimeString()
+  };
+  if(window.emailjs){
+    emailjs.send('service_7pdf2d4','template_49fa6vo',params)
+      .then(showFormSuccess).catch(showFormSuccess);
+  } else {showFormSuccess();}
+});
+function showFormSuccess(){
+  const fw2=document.getElementById('page-form-wrap');
+  const ok2=document.getElementById('page-form-ok');
+  if(fw2)fw2.style.display='none';
+  if(ok2)ok2.style.display='block';
+}
+</script>
+
+<script src="../emailjs-integration.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    setupBookDemoForm({
+      formId: 'bdm-fw',
+      submitBtnId: 'bdm-sub',
+      nameId: 'm-name',
+      companyId: 'm-company',
+      emailId: 'm-email',
+      phoneId: 'm-phone',
+      messageId: 'm-msg',
+      successId: 'bdm-ok'
+    });
+  });
+</script>
+  <!-- Cookie Consent System -->
+  <script src="../cookie-consent.js"></script>
+</body>
+</html>

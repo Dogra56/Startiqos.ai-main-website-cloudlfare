@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | StartiqosAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&amp;family=Outfit:wght@200;300;400;500;600&amp;family=Orbitron:wght@600;700;900&amp;display=swap" rel="stylesheet" />
+  <style>
+    /* ═══════════════ TOKENS ═══════════════ */
+    :root {
+      --ink:         #04040a;
+      --ink-2:       #08080f;
+      --card:        #0f0f1c;
+      --rose:        #ff2d6b;
+      --rose-fade:   rgba(255,45,107,0.08);
+      --rose-border: rgba(255,45,107,0.18);
+      --rose-glow:   rgba(255,45,107,0.22);
+      --white:       #ffffff;
+      --silver:      #a8a8b8;
+      --mist:        rgba(255,255,255,0.06);
+      --mist-line:   rgba(255,255,255,0.07);
+      --font-display:'Playfair Display', Georgia, serif;
+      --font-mono:   'Orbitron', monospace;
+      --font-body:   'Outfit', sans-serif;
+      --max-width:   1320px;
+      --nav-height:  72px;
+      --gutter:      clamp(16px,4vw,56px);
+      --ease-out:    cubic-bezier(0.16,1,0.3,1);
+      --z-nav:       1000;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body { background:var(--ink); color:var(--white); font-family:var(--font-body); font-weight:300; overflow-x:hidden; -webkit-font-smoothing:antialiased; cursor:default; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+    button { background:none; border:none; cursor:pointer; font-family:var(--font-body); }
+
+    /* ─── BACKGROUND ─── */
+    .page-bg {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background: var(--ink);
+    }
+    .page-bg::before {
+      content:''; position:absolute; top:-10%; left:-5%;
+      width:60%; height:60%;
+      background: radial-gradient(ellipse at 25% 20%, rgba(255,45,107,0.09) 0%, transparent 65%);
+    }
+    .page-bg::after {
+      content:''; position:absolute; bottom:-10%; right:-5%;
+      width:55%; height:55%;
+      background: radial-gradient(ellipse at 75% 80%, rgba(100,30,200,0.06) 0%, transparent 60%);
+    }
+    /* Grid overlay */
+    .page-grid {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.016) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.016) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    /* Vertical glow beams */
+    .page-beams {
+      position:fixed; inset:0; pointer-events:none; z-index:0;
+      background:
+        radial-gradient(ellipse 2px 300px at 30% 50%, rgba(255,45,107,0.06) 0%, transparent 100%),
+        radial-gradient(ellipse 2px 400px at 70% 40%, rgba(255,45,107,0.04) 0%, transparent 100%);
+    }
+
+    /* ─── NAVBAR ─── */
+    #main-nav {
+      position:fixed; top:0; left:0; right:0;
+      height:var(--nav-height);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 var(--gutter);
+      z-index:var(--z-nav);
+      background:rgba(4,4,10,0.88);
+      border-bottom:1px solid var(--mist-line);
+      backdrop-filter:blur(24px);
+      -webkit-backdrop-filter:blur(24px);
+    }
+    .nav-logo { display:flex; align-items:baseline; gap:0; }
+    .nav-logo-text { font-family:var(--font-mono); font-size:1.05rem; font-weight:700; color:var(--white); letter-spacing:.06em; }
+    .nav-logo-dot  { font-family:var(--font-mono); font-size:1.05rem; color:var(--rose); }
+    .nav-logo-ai   { font-family:var(--font-mono); font-size:1.05rem; color:var(--rose); font-weight:700; letter-spacing:.04em; }
+    .nav-links { display:flex; align-items:center; gap:4px; }
+    .nav-links > li { position:relative; }
+    .nav-links > li > a,
+    .nav-links > li > span {
+      font-family:var(--font-body); font-size:.72rem; font-weight:300;
+      color:rgba(255,255,255,.72); letter-spacing:.06em; text-transform:uppercase;
+      padding:8px 10px; display:flex; align-items:center; gap:4px;
+      cursor:pointer; white-space:nowrap; position:relative;
+      transition:color .18s var(--ease-out);
+    }
+    .nav-links > li > a::after, .nav-links > li > span::after {
+      content:''; position:absolute; bottom:0; left:10px; right:10px;
+      height:1px; background:var(--rose); transform:scaleX(0);
+      transform-origin:right; transition:transform .3s var(--ease-out);
+    }
+    .nav-links > li > a:hover, .nav-links > li > span:hover,
+    .nav-links > li > a.active { color:var(--white); }
+    .nav-links > li > a:hover::after, .nav-links > li > span:hover::after,
+    .nav-links > li > a.active::after { transform:scaleX(1); transform-origin:left; }
+    /* Active Services */
+    .nav-links > li > span.nav-active { color:var(--white); }
+    .nav-links > li > span.nav-active::after { transform:scaleX(1); transform-origin:left; }
+    .nav-arrow { font-size:.5rem; opacity:.6; transition:transform .2s; }
+    .nav-links > li:hover .nav-arrow { transform:rotate(180deg); }
+    .nav-dropdown {
+      position:absolute; top:calc(100% + 8px); left:50%;
+      transform:translateX(-50%) translateY(-8px);
+      min-width:200px; background:rgba(8,8,15,.97);
+      backdrop-filter:blur(24px); border:1px solid var(--mist-line);
+      border-radius:4px; padding:8px 0;
+      opacity:0; visibility:hidden;
+      transition:opacity .25s var(--ease-out),transform .25s var(--ease-out),visibility .25s;
+      z-index:calc(var(--z-nav)+1);
+      box-shadow:0 20px 60px rgba(0,0,0,.5);
+    }
+    .nav-links > li:hover .nav-dropdown { opacity:1; visibility:visible; transform:translateX(-50%) translateY(0); }
+    .nav-dropdown a { display:block; padding:9px 20px; font-size:.75rem; font-weight:300; color:rgba(255,255,255,.72); letter-spacing:.05em; text-transform:uppercase; transition:color .18s,background .18s,padding-left .2s; white-space:nowrap; }
+    .nav-dropdown a:hover { color:var(--rose); background:var(--rose-fade); padding-left:26px; }
+    .nav-right { display:flex; align-items:center; gap:10px; flex:none; }
+    .nav-btn-login { font-size:.72rem; font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:rgba(255,255,255,.72); border:1px solid rgba(255,255,255,.1); padding:9px 20px; border-radius:4px; transition:color .18s,border-color .18s; }
+    .nav-btn-login:hover { color:var(--white); border-color:rgba(255,255,255,.25); }
+    .nav-btn-demo { font-size:.72rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--white); background:var(--rose); padding:9px 20px; border-radius:4px; transition:box-shadow .28s; }
+    .nav-btn-demo:hover { box-shadow:0 0 40px rgba(255,45,107,.4); }
+    .nav-ham { display:none; flex-direction:column; gap:5px; padding:4px; cursor:pointer; }
+    .nav-ham span { display:block; width:22px; height:1px; background:var(--white); transition:transform .3s var(--ease-out),opacity .3s; }
+    .nav-ham.open span:nth-child(1) { transform:rotate(45deg) translate(4px,4px); }
+    .nav-ham.open span:nth-child(2) { opacity:0; }
+    .nav-ham.open span:nth-child(3) { transform:rotate(-45deg) translate(4px,-4px); }
+    .nav-mobile { display:none; position:fixed; top:var(--nav-height); left:0; right:0; background:rgba(4,4,10,.98); backdrop-filter:blur(24px); border-bottom:1px solid var(--mist-line); padding:28px var(--gutter); z-index:calc(var(--z-nav)-1); flex-direction:column; max-height:calc(100vh - var(--nav-height)); overflow-y:auto; }
+    .nav-mobile.open { display:flex; }
+    .nav-mobile > a, .nav-mobile .mob-label { font-size:.95rem; font-weight:300; color:rgba(255,255,255,.72); letter-spacing:.06em; text-transform:uppercase; padding:12px 0; border-bottom:1px solid var(--mist-line); transition:color .18s; display:block; }
+    .nav-mobile > a:hover { color:var(--rose); }
+    .nav-mobile .mob-section { border-bottom:1px solid var(--mist-line); }
+    .nav-mobile .mob-label { border-bottom:none; color:var(--white); font-weight:400; }
+    .nav-mobile .mob-children { padding:0 0 10px 16px; display:flex; flex-direction:column; }
+    .nav-mobile .mob-children a { font-size:.8rem; color:rgba(255,255,255,.72); padding:6px 0; letter-spacing:.05em; text-transform:uppercase; transition:color .18s; display:block; }
+    .nav-mobile .mob-children a:hover { color:var(--rose); }
+    .mob-btns { display:flex; gap:10px; margin-top:20px; }
+    .mob-btns a, .mob-btns button { flex:1; text-align:center; padding:13px; font-size:.78rem; font-weight:500; letter-spacing:.08em; text-transform:uppercase; border-radius:4px; cursor:pointer; }
+    .mob-login { background:transparent; color:var(--white); border:1px solid rgba(255,255,255,.15); }
+    .mob-demo  { background:var(--rose); color:var(--white); border:none; }
+    @media (max-width:1200px) { .nav-links > li > a, .nav-links > li > span { padding:8px 7px; font-size:.68rem; } }
+    @media (max-width:1024px) { .nav-links,.nav-right { display:none; } .nav-ham { display:flex; } }
+
+    /* ─── BOOK DEMO MODAL ─── */
+    .bdm-overlay { position:fixed; inset:0; background:rgba(0,0,0,.75); backdrop-filter:blur(10px); z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; }
+    .bdm-overlay.open { opacity:1; visibility:visible; }
+    .bdm-modal { position:relative; width:100%; max-width:560px; background:rgba(8,8,15,.97); border:1px solid var(--rose-border); border-radius:12px; padding:48px 44px; box-shadow:0 0 80px rgba(255,45,107,.08),0 30px 80px rgba(0,0,0,.6); transform:translateY(24px) scale(.97); transition:transform .35s var(--ease-out); max-height:90vh; overflow-y:auto; }
+    .bdm-overlay.open .bdm-modal { transform:translateY(0) scale(1); }
+    .bdm-close { position:absolute; top:18px; right:20px; background:none; border:none; color:rgba(255,255,255,.35); font-size:1.5rem; cursor:pointer; padding:4px 8px; transition:color .2s; line-height:1; }
+    .bdm-close:hover { color:var(--rose); }
+    .bdm-tag { font-family:var(--font-mono); font-size:.58rem; font-weight:700; letter-spacing:.22em; color:var(--rose); text-transform:uppercase; margin-bottom:12px; }
+    .bdm-title { font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2rem); font-weight:700; color:var(--white); margin-bottom:6px; line-height:1.2; }
+    .bdm-sub { font-size:.82rem; color:var(--silver); margin-bottom:32px; font-weight:300; }
+    .bdm-field { margin-bottom:16px; }
+    .bdm-field label { display:block; font-size:.7rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.5); margin-bottom:7px; }
+    .bdm-field input, .bdm-field textarea { width:100%; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:6px; padding:12px 16px; font-size:.88rem; color:var(--white); outline:none; transition:border-color .2s,box-shadow .2s; font-family:var(--font-body); }
+    .bdm-field textarea { resize:vertical; min-height:80px; }
+    .bdm-field input:focus, .bdm-field textarea:focus { border-color:var(--rose-border); box-shadow:0 0 0 3px rgba(255,45,107,.08); }
+    .bdm-field input::placeholder, .bdm-field textarea::placeholder { color:rgba(255,255,255,.2); }
+    .bdm-checkbox { display:flex; align-items:flex-start; gap:10px; margin:20px 0 24px; cursor:pointer; }
+    .bdm-checkbox input[type="checkbox"] { width:16px; height:16px; min-width:16px; margin-top:2px; accent-color:var(--rose); }
+    .bdm-checkbox span { font-size:.78rem; color:rgba(255,255,255,.45); line-height:1.5; }
+    .bdm-checkbox span a { color:var(--rose); text-decoration:underline; }
+    .bdm-submit { width:100%; padding:15px; background:var(--rose); color:var(--white); border:none; border-radius:6px; font-size:.82rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:box-shadow .25s,transform .2s; }
+    .bdm-submit:hover { box-shadow:0 0 32px rgba(255,45,107,.4); transform:translateY(-1px); }
+    .bdm-success { text-align:center; padding:20px 0; display:none; }
+    .bdm-success .chk { font-size:2.5rem; margin-bottom:12px; }
+    .bdm-success h3 { font-family:var(--font-display); font-size:1.4rem; color:var(--white); margin-bottom:8px; }
+    .bdm-success p { font-size:.85rem; color:var(--silver); }
+
+    /* ─── PAGE LAYOUT ─── */
+    .container { max-width:var(--max-width); margin:0 auto; padding:0 var(--gutter); position:relative; z-index:2; }
+
+    /* ─── SERVICES SECTION ─── */
+    .services-section {
+      position:relative; z-index:2;
+      padding: calc(var(--nav-height) + 80px) 0 100px;
+    }
+
+    /* Section Header */
+    .svc-header { text-align:center; margin-bottom:64px; }
+    .svc-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid var(--rose-border); border-radius:50px;
+      padding:7px 20px; margin-bottom:28px;
+      font-family:var(--font-mono); font-size:.62rem; font-weight:700;
+      letter-spacing:.18em; color:var(--rose); text-transform:uppercase;
+    }
+    .svc-h1 {
+      font-family:var(--font-display); font-size:clamp(2.2rem,4.5vw,3.6rem);
+      font-weight:900; line-height:1.1; color:var(--white); margin-bottom:20px;
+    }
+    .svc-h1 .highlight { color:var(--rose); }
+    .svc-sub {
+      font-size:clamp(.9rem,1.6vw,1.05rem); color:var(--silver);
+      max-width:680px; margin:0 auto; line-height:1.75; font-weight:300;
+    }
+
+    /* Card Grid */
+    .svc-grid {
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:20px;
+    }
+    @media (max-width:1200px) { .svc-grid { grid-template-columns:repeat(3,1fr); } }
+    @media (max-width:768px)  { .svc-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:500px)  { .svc-grid { grid-template-columns:1fr; } }
+
+    /* Card */
+    .svc-card {
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.07);
+      border-radius:16px; padding:28px 24px;
+      display:flex; flex-direction:column; gap:0;
+      position:relative; overflow:hidden;
+      transition:transform .35s var(--ease-out), border-color .35s var(--ease-out), box-shadow .35s var(--ease-out);
+    }
+    .svc-card::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg,rgba(255,45,107,.04) 0%,transparent 60%);
+      opacity:0; transition:opacity .35s;
+    }
+    .svc-card:hover {
+      transform:translateY(-6px);
+      border-color:rgba(255,45,107,.3);
+      box-shadow:0 20px 60px rgba(0,0,0,.4), 0 0 30px rgba(255,45,107,.08);
+    }
+    .svc-card:hover::before { opacity:1; }
+
+    /* Card Icon Row */
+    .svc-card-head {
+      display:flex; align-items:flex-start; gap:14px; margin-bottom:16px;
+    }
+    .svc-icon {
+      width:44px; height:44px; min-width:44px;
+      background:rgba(255,45,107,.1);
+      border:1px solid var(--rose-border);
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.15rem; position:relative; z-index:1;
+      transition:background .3s, border-color .3s;
+    }
+    .svc-card:hover .svc-icon { background:rgba(255,45,107,.18); border-color:rgba(255,45,107,.4); }
+    .svc-card-title {
+      font-family:var(--font-body); font-size:.95rem; font-weight:600;
+      color:var(--white); line-height:1.3; position:relative; z-index:1;
+      padding-top:4px;
+    }
+
+    /* Description */
+    .svc-desc {
+      font-size:.78rem; color:var(--silver); line-height:1.65; font-weight:300;
+      margin-bottom:16px; position:relative; z-index:1;
+    }
+
+    /* Bullets */
+    .svc-bullets { list-style:none; margin-bottom:20px; display:flex; flex-direction:column; gap:6px; position:relative; z-index:1; }
+    .svc-bullets li {
+      display:flex; align-items:center; gap:8px;
+      font-size:.73rem; color:rgba(255,255,255,.65); font-weight:300;
+    }
+    .svc-bullets li::before {
+      content:''; display:block; width:14px; height:14px; min-width:14px;
+      background:var(--rose-fade); border:1px solid var(--rose-border);
+      border-radius:50%; position:relative;
+    }
+    .svc-bullets li::before {
+      content:'✓'; display:flex; align-items:center; justify-content:center;
+      font-size:.55rem; color:var(--rose);
+      background:var(--rose-fade); border:1px solid var(--rose-border);
+      border-radius:50%; width:16px; height:16px; min-width:16px;
+      font-weight:700;
+    }
+
+    /* Learn More */
+    .svc-link {
+      margin-top:auto; display:inline-flex; align-items:center; gap:6px;
+      font-size:.75rem; font-weight:600; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--rose);
+      position:relative; z-index:1;
+      transition:gap .25s var(--ease-out);
+    }
+    .svc-link::after { content:'→'; }
+    .svc-card:hover .svc-link { gap:11px; }
+
+    /* ─── SCROLL REVEAL ─── */
+    .rv { opacity:0; transform:translateY(28px); transition:opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+    .rv.in { opacity:1; transform:none; }
+    .d1  { transition-delay:.05s; }
+    .d2  { transition-delay:.10s; }
+    .d3  { transition-delay:.15s; }
+    .d4  { transition-delay:.20s; }
+    .d5  { transition-delay:.25s; }
+    .d6  { transition-delay:.30s; }
+    .d7  { transition-delay:.35s; }
+    .d8  { transition-delay:.40s; }
+    .d9  { transition-delay:.45s; }
+    .d10 { transition-delay:.50s; }
+
+    /* ─── FOOTER STRIP ─── */
+    .page-foot { position:relative; z-index:2; border-top:1px solid var(--mist-line); padding:28px var(--gutter); text-align:center; font-size:.75rem; color:rgba(255,255,255,.28); letter-spacing:.06em; }
+    .page-foot a { color:var(--rose); }
+  </style>
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="cookie-consent.css" />
+</head>
+<body>
+
+<!-- ═══ BOOK DEMO MODAL ═══ -->
+<div class="bdm-overlay" id="bdm-overlay">
+  <div class="bdm-modal">
+    <button class="bdm-close" id="bdm-close">&times;</button>
+    <div id="bdm-form-wrap">
+      <div class="bdm-tag">// Request Access</div>
+      <h2 class="bdm-title">Book Your Demo</h2>
+      <p class="bdm-sub">Let our team show you what StartiqosAI can unlock for your startup.</p>
+      <div class="bdm-field"><label>Full Name</label><input type="text" placeholder="Jane Founder"></div>
+      <div class="bdm-field"><label>Company / Startup Name</label><input type="text" placeholder="Acme Corp"></div>
+      <div class="bdm-field"><label>Work Email</label><input type="email" placeholder="jane@company.com"></div>
+      <div class="bdm-field"><label>Phone Number</label><input type="tel" placeholder="+1 (555) 000-0000"></div>
+      <div class="bdm-field"><label>Special Requirements</label><textarea placeholder="Tell us about your startup…"></textarea></div>
+      <label class="bdm-checkbox"><input type="checkbox" id="bdm-privacy"><span>I agree to the <a href="#">Privacy Policy</a> and consent to being contacted by StartiqosAI.</span></label>
+      <button class="bdm-submit" id="bdm-submit">Book My Demo →</button>
+    </div>
+    <div class="bdm-success" id="bdm-success">
+      <div class="chk">✦</div>
+      <h3>You're on the list.</h3>
+      <p>Our team will reach out within 24 hours to confirm your slot.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="main-nav">
+  <a href="index.html" class="nav-logo">
+    <span class="nav-logo-text">Start</span>
+    <span class="nav-logo-ai">iqosAI</span>
+  </a>
+  <button class="nav-ham" id="nav-ham" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li>
+      <span>About Us <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="about.html">Company</a>
+        <a href="about.html">Mission</a>
+        <a href="about.html">Vision</a>
+        <a href="about.html">Team</a>
+      </div>
+    </li>
+    <li>
+      <span>Industries <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="industries/startups.html">Startups</a>
+        <a href="industries/saas.html">SaaS</a>
+        <a href="industries/ecommerce.html">E-Commerce</a>
+        <a href="industries/education.html">Education</a>
+        <a href="industries/ai-startups.html">AI Startups</a>
+        <a href="industries/b2b-companies.html">B2B Companies</a>
+        <a href="industries/d2c-brands.html">D2C Brands</a>
+      </div>
+    </li>
+    <li>
+      <span class="nav-active">Services <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="services.html">Idea Validation</a>
+        <a href="services.html">Pitch Deck OS</a>
+        <a href="services.html">Founder OS</a>
+        <a href="services.html">Talent OS</a>
+      </div>
+    </li>
+    <li>
+      <span>Platform <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="index.html#platform">Startup Intelligence</a>
+        <a href="index.html#platform">Dashboard</a>
+        <a href="index.html#platform">AI Workflows</a>
+      </div>
+    </li>
+    <li>
+      <span>Resources <span class="nav-arrow">▾</span></span>
+      <div class="nav-dropdown">
+        <a href="index.html#insights">Blogs</a>
+        <a href="index.html#insights">Case Studies</a>
+        <a href="index.html#insights">Insights</a>
+      </div>
+    </li>
+    <li><a href="index.html#cta">Careers</a></li>
+    <li><a href="index.html#cta">Contact Us</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="login.html" class="nav-btn-login">Login</a>
+    <button class="nav-btn-demo" id="book-demo-btn">Book Demo</button>
+  </div>
+</nav>
+<div id="nav-mobile" class="nav-mobile">
+  <a href="index.html">Home</a>
+  <div class="mob-section"><div class="mob-label">About Us</div><div class="mob-children"><a href="about.html">Company</a><a href="about.html">Mission</a><a href="about.html">Vision</a><a href="about.html">Team</a></div></div>
+  <div class="mob-section"><div class="mob-label">Industries</div><div class="mob-children"><a href="industries/startups.html">Startups</a><a href="industries/saas.html">SaaS</a><a href="industries/ecommerce.html">E-Commerce</a><a href="industries/education.html">Education</a><a href="industries/ai-startups.html">AI Startups</a><a href="industries/b2b-companies.html">B2B Companies</a><a href="industries/d2c-brands.html">D2C Brands</a></div></div>
+  <div class="mob-section"><div class="mob-label">Services</div><div class="mob-children"><a href="services.html">Idea Validation</a><a href="services.html">Pitch Deck OS</a><a href="services.html">Founder OS</a><a href="services.html">Talent OS</a></div></div>
+  <div class="mob-section"><div class="mob-label">Platform</div><div class="mob-children"><a href="index.html#platform">Startup Intelligence</a><a href="index.html#platform">Dashboard</a><a href="index.html#platform">AI Workflows</a></div></div>
+  <div class="mob-section"><div class="mob-label">Resources</div><div class="mob-children"><a href="index.html#insights">Blogs</a><a href="index.html#insights">Case Studies</a><a href="index.html#insights">Insights</a></div></div>
+  <a href="index.html#cta">Careers</a>
+  <a href="index.html#cta">Contact Us</a>
+  <div class="mob-btns"><a href="login.html" class="mob-login">Login</a><button class="mob-demo" id="book-demo-btn-mob">Book Demo</button></div>
+</div>
+
+<!-- ═══ BACKGROUND LAYERS ═══ -->
+<div class="page-bg"></div>
+<div class="page-grid"></div>
+<div class="page-beams"></div>
+
+<!-- ═══ SERVICES SECTION ═══ -->
+<section class="services-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="svc-header">
+      <div class="svc-badge rv">🚀 Our Startup Services</div>
+      <h1 class="svc-h1 rv d1">
+        Everything Your <span class="highlight">Startup Needs,</span><br>All in One Place
+      </h1>
+      <p class="svc-sub rv d2">
+        From idea validation to scaling your product — we provide end-to-end support to help startups build, launch, and grow faster.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="svc-grid">
+
+      <!-- 1 -->
+      <div class="svc-card rv d1">
+        <div class="svc-card-head">
+          <div class="svc-icon">💡</div>
+          <div class="svc-card-title">Startup Idea Validation</div>
+        </div>
+        <p class="svc-desc">Validate startup ideas with market research, problem framing, competitor insights, and launch readiness.</p>
+        <ul class="svc-bullets">
+          <li>Market &amp; Trend Research</li>
+          <li>Problem &amp; Solution Fit</li>
+          <li>Competitor Analysis</li>
+          <li>Launch Readiness Report</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 2 -->
+      <div class="svc-card rv d2">
+        <div class="svc-card-head">
+          <div class="svc-icon">📊</div>
+          <div class="svc-card-title">Pitch Deck Creation</div>
+        </div>
+        <p class="svc-desc">Create investor-ready pitch decks with clear storytelling, structured messaging, and strong presentation flow.</p>
+        <ul class="svc-bullets">
+          <li>Story &amp; Narrative Building</li>
+          <li>Slide Design &amp; Structure</li>
+          <li>Investor Communication</li>
+          <li>Pitch Coaching Tips</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 3 -->
+      <div class="svc-card rv d3">
+        <div class="svc-card-head">
+          <div class="svc-icon">👥</div>
+          <div class="svc-card-title">Talent Network &amp; Hiring</div>
+        </div>
+        <p class="svc-desc">Connect startups with students, experts, freelancers, and early team members for smart hiring.</p>
+        <ul class="svc-bullets">
+          <li>Expert &amp; Freelancer Network</li>
+          <li>Early Team Hiring</li>
+          <li>Role Matching</li>
+          <li>Hiring Support</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 4 -->
+      <div class="svc-card rv d4">
+        <div class="svc-card-head">
+          <div class="svc-icon">📣</div>
+          <div class="svc-card-title">Marketing &amp; CMO Support</div>
+        </div>
+        <p class="svc-desc">Support founders with marketing strategy, content planning, brand growth, and campaign execution.</p>
+        <ul class="svc-bullets">
+          <li>Marketing Strategy</li>
+          <li>Content &amp; Brand Growth</li>
+          <li>Campaign Management</li>
+          <li>Performance Optimization</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 5 -->
+      <div class="svc-card rv d5">
+        <div class="svc-card-head">
+          <div class="svc-icon">⚙️</div>
+          <div class="svc-card-title">Execution &amp; Workflow Management</div>
+        </div>
+        <p class="svc-desc">Turn ideas into action with task planning, milestones, workflows, and progress tracking.</p>
+        <ul class="svc-bullets">
+          <li>Task &amp; Milestone Planning</li>
+          <li>Workflow Automation</li>
+          <li>Team Collaboration</li>
+          <li>Progress Tracking</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 6 -->
+      <div class="svc-card rv d6">
+        <div class="svc-card-head">
+          <div class="svc-icon">🤖</div>
+          <div class="svc-card-title">AI Agent Assistance</div>
+        </div>
+        <p class="svc-desc">Use AI agents to generate insights, recommendations, summaries, and next steps across the startup journey.</p>
+        <ul class="svc-bullets">
+          <li>AI Insights &amp; Summaries</li>
+          <li>Smart Recommendations</li>
+          <li>Content Generation</li>
+          <li>Decision Support</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 7 -->
+      <div class="svc-card rv d7">
+        <div class="svc-card-head">
+          <div class="svc-icon">📈</div>
+          <div class="svc-card-title">Startup Dashboard &amp; Tracking</div>
+        </div>
+        <p class="svc-desc">Track startup goals, activities, growth metrics, and performance from one central dashboard.</p>
+        <ul class="svc-bullets">
+          <li>Goal &amp; KPI Tracking</li>
+          <li>Activity Monitoring</li>
+          <li>Growth Analytics</li>
+          <li>Performance Reports</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 8 -->
+      <div class="svc-card rv d8">
+        <div class="svc-card-head">
+          <div class="svc-icon">🎯</div>
+          <div class="svc-card-title">Expert &amp; Advisor Booking</div>
+        </div>
+        <p class="svc-desc">Book startup experts and advisors for guidance, reviews, and strategic support.</p>
+        <ul class="svc-bullets">
+          <li>Expert Discovery</li>
+          <li>1:1 Advisory Sessions</li>
+          <li>Mentorship Support</li>
+          <li>Feedback &amp; Reviews</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 9 -->
+      <div class="svc-card rv d9">
+        <div class="svc-card-head">
+          <div class="svc-icon">🎓</div>
+          <div class="svc-card-title">Student Hiring &amp; Internship Matching</div>
+        </div>
+        <p class="svc-desc">Help startups find students and interns, and help students find startup opportunities.</p>
+        <ul class="svc-bullets">
+          <li>Student Talent Pool</li>
+          <li>Internship Matching</li>
+          <li>Project-Based Hiring</li>
+          <li>Skill-based Filtering</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+      <!-- 10 -->
+      <div class="svc-card rv d10">
+        <div class="svc-card-head">
+          <div class="svc-icon">🏗️</div>
+          <div class="svc-card-title">Startup Operations Support</div>
+        </div>
+        <p class="svc-desc">Provide end-to-end support for startup planning, execution, coordination, and scaling.</p>
+        <ul class="svc-bullets">
+          <li>Operational Planning</li>
+          <li>Process &amp; SOP Support</li>
+          <li>Team Coordination</li>
+          <li>Scaling &amp; Optimization</li>
+        </ul>
+        <a href="#" class="svc-link">Learn More</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="page-foot">
+  © 2025 StartiqosAI · All rights reserved · <a href="index.html">Back to Home</a>
+</footer>
+
+<script>
+  'use strict';
+  /* Navbar sticky */
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('sticky', window.scrollY > 20), { passive:true });
+  /* Hamburger */
+  const ham = document.getElementById('nav-ham');
+  const mob = document.getElementById('nav-mobile');
+  ham?.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
+  /* Reveal */
+  const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('in'); }), { threshold:0.07 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  /* Book Demo Modal */
+  const overlay = document.getElementById('bdm-overlay');
+  const closeBtn = document.getElementById('bdm-close');
+  const submit = document.getElementById('bdm-submit');
+  const formWrap = document.getElementById('bdm-form-wrap');
+  const success = document.getElementById('bdm-success');
+  function openModal() { overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+  function closeModal() { overlay.classList.remove('open'); document.body.style.overflow=''; }
+  document.getElementById('book-demo-btn')?.addEventListener('click', openModal);
+  document.getElementById('book-demo-btn-mob')?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  overlay?.addEventListener('click', e => { if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+  submit?.addEventListener('click', () => {
+    const priv = document.getElementById('bdm-privacy');
+    if(!priv?.checked) { priv.style.outline='2px solid #ff2d6b'; return; }
+    formWrap.style.display='none'; success.style.display='block';
+    setTimeout(closeModal, 3000);
+  });
+</script>
+  <!-- Cookie Consent System -->
+  <script src="cookie-consent.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+#booking-modal .modal-branding {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--rose);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+#booking-modal .checkbox-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+#booking-modal .checkbox-container input {
+  width: 16px;
+  height: 16px;
+}
+#booking-modal .checkbox-container label {
+  font-size: 0.85rem;
+  color: var(--silver);
+  line-height: 1.5;
+  margin: 0;
+}
+#booking-modal .checkbox-container a {
+  color: var(--rose);
+  text-decoration: underline;
+}
+
+#booking-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(4, 4, 10, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s;
+}
+#booking-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+#booking-modal {
+  background: rgba(15, 15, 28, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(24px);
+  width: 90%;
+  max-width: 720px;
+  padding: 60px;
+  border-radius: var(--radius-md);
+  transform: scale(0.95);
+  transition: transform 0.3s var(--ease-out);
+  position: relative;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+#booking-modal-overlay.active #booking-modal {
+  transform: scale(1);
+}
+#booking-modal h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+#booking-modal p {
+  color: var(--silver);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+#booking-modal .form-group { margin-bottom: 16px; }
+#booking-modal label { display: block; color: var(--silver); font-size: 0.8rem; margin-bottom: 6px; }
+#booking-modal input, #booking-modal textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px;
+  color: var(--white);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+#booking-modal input:focus, #booking-modal textarea:focus {
+  outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 20px rgba(255, 45, 107, 0.15);
+}
+#booking-modal .btn-submit {
+  width: 100%;
+  margin-top: 24px;
+  background: linear-gradient(135deg, #ff2d6b, #ff4f86);
+  color: var(--white);
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: box-shadow var(--trans-base), transform 0.2s;
+}
+#booking-modal .btn-submit:hover { box-shadow: var(--glow-rose); transform: translateY(-2px); }
+#booking-modal .btn-submit:active { transform: translateY(0); }
+#booking-modal .close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50%;
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.3s var(--ease-out);
+}
+#booking-modal .close-btn:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+  transform: rotate(90deg);
+}

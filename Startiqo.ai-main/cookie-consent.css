@@ -1,0 +1,695 @@
+/* ================================================
+   StartiqosAI — Cookie Preferences System v2.0
+   Premium dark-glass modal. No banner.
+   Black #04040A · Pink accent #FF2D6B
+================================================ */
+
+/* ── Z-index layer for cookie UI ── */
+.ck-modal-overlay {
+  z-index: 99990; /* just below custom cursor (99999) */
+}
+
+/* ── Cursor override — global cursor:none for interactive elements ── */
+#ck-root button,
+#ck-root a,
+#ck-root label.ck-toggle {
+  cursor: pointer !important;
+}
+
+/* ════════════════════════════════════════════
+   OVERLAY — full-viewport blurred backdrop
+════════════════════════════════════════════ */
+.ck-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 20%, rgba(255, 45, 107, 0.10), rgba(4, 4, 10, 0.88) 60%);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ck-modal-overlay.ck-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ck-modal-overlay.ck-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Modal Box ── */
+.ck-modal {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background:
+    linear-gradient(180deg, rgba(255, 45, 107, 0.05), transparent 18%),
+    rgba(10, 10, 19, 0.72);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid rgba(255, 45, 107, 0.22);
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 40px 100px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 45, 107, 0.05),
+    0 0 90px rgba(255, 45, 107, 0.10);
+  transform: translateY(28px) scale(0.96);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 45, 107, 0.4) transparent;
+}
+
+.ck-modal::-webkit-scrollbar { width: 4px; }
+.ck-modal::-webkit-scrollbar-thumb { background: rgba(255, 45, 107, 0.45); border-radius: 4px; }
+.ck-modal::-webkit-scrollbar-track { background: transparent; }
+
+.ck-modal-overlay.ck-visible .ck-modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* Subtle glowing border ring — sits behind the modal, pulses gently */
+.ck-modal::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 24px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 45, 107, 0.45), transparent 35%, transparent 65%, rgba(255, 45, 107, 0.25));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  padding: 1px;
+  opacity: 0.7;
+  animation: ck-borderGlow 6s ease-in-out infinite;
+}
+
+/* Gentle shake — feedback when a forced-choice modal is dismissed without a decision */
+.ck-modal.ck-shake { animation: ck-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+
+/* ── Modal Header ── */
+.ck-modal-header {
+  position: relative;
+  padding: 32px 32px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ck-modal-header-text {}
+
+.ck-modal-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: #ff2d6b;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.ck-modal-eyebrow-dash {
+  width: 28px;
+  height: 1px;
+  background: #ff2d6b;
+  flex: none;
+  box-shadow: 0 0 8px rgba(255, 45, 107, 0.6);
+}
+
+.ck-modal-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 900;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ck-modal-emoji {
+  font-size: 1.4rem;
+  filter: drop-shadow(0 0 14px rgba(255, 45, 107, 0.45));
+}
+
+.ck-modal-title em {
+  color: #ff2d6b;
+  font-style: italic;
+}
+
+.ck-modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  color: #a8a8b8;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.ck-modal-close:hover {
+  border-color: rgba(255, 45, 107, 0.5);
+  color: #ff2d6b;
+  background: rgba(255, 45, 107, 0.08);
+  box-shadow: 0 0 24px rgba(255, 45, 107, 0.25);
+  transform: rotate(90deg);
+}
+
+/* Forced choice — first visit, no escape route */
+.ck-modal-overlay.ck-forced .ck-modal-close {
+  display: none;
+}
+
+/* ── Modal Body ── */
+.ck-modal-body {
+  padding: 24px 32px 4px;
+}
+
+.ck-modal-intro {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  color: #a8a8b8;
+  line-height: 1.8;
+  margin-bottom: 26px;
+}
+
+/* ── Cookie Category Cards ── */
+.ck-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.ck-category {
+  position: relative;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 20px 22px;
+  transition: border-color 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s, background 0.3s;
+}
+
+.ck-category:hover {
+  border-color: rgba(255, 45, 107, 0.28);
+  background: rgba(255, 45, 107, 0.035);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 45, 107, 0.08);
+}
+
+.ck-category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ck-category-name-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ck-category-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-badge-required {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff6b95;
+  background: rgba(255, 45, 107, 0.10);
+  border: 1px solid rgba(255, 45, 107, 0.28);
+  border-radius: 6px;
+}
+
+.ck-category-desc {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.79rem;
+  color: #7a7a90;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+/* ── Feature badge pills ── */
+.ck-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ck-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #8c8ca0;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  transition: color 0.3s, border-color 0.3s, background 0.3s;
+}
+
+/* Tags glow rose when their category is active */
+.ck-category.ck-active .ck-tag {
+  color: #ffadc5;
+  background: rgba(255, 45, 107, 0.08);
+  border-color: rgba(255, 45, 107, 0.25);
+}
+
+.ck-category.ck-required .ck-tag {
+  color: #ffadc5;
+  background: rgba(255, 45, 107, 0.07);
+  border-color: rgba(255, 45, 107, 0.2);
+}
+
+/* ── Toggle Switch ── */
+.ck-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 48px;
+  height: 27px;
+  flex-shrink: 0;
+}
+
+.ck-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.ck-toggle-track {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.ck-toggle-track::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 19px;
+  height: 19px;
+  background: #5a5a72;
+  border-radius: 50%;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s, box-shadow 0.3s;
+}
+
+.ck-toggle input:checked + .ck-toggle-track {
+  background: rgba(255, 45, 107, 0.22);
+  border-color: rgba(255, 45, 107, 0.55);
+  box-shadow: 0 0 18px rgba(255, 45, 107, 0.22);
+}
+
+.ck-toggle input:checked + .ck-toggle-track::before {
+  transform: translateX(21px) translateY(-50%);
+  background: #ff2d6b;
+  box-shadow: 0 0 10px rgba(255, 45, 107, 0.65);
+}
+
+/* Locked toggle (Essential) — always on, cannot be disabled */
+.ck-toggle input:disabled + .ck-toggle-track {
+  cursor: not-allowed;
+}
+
+.ck-toggle input:disabled:checked + .ck-toggle-track {
+  background: rgba(255, 45, 107, 0.16);
+  border-color: rgba(255, 45, 107, 0.35);
+  box-shadow: none;
+}
+
+.ck-toggle input:disabled:checked + .ck-toggle-track::before {
+  background: #ff6b95;
+  box-shadow: none;
+}
+
+.ck-toggle-lock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  margin-left: 10px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.ck-toggle input:disabled:checked ~ .ck-toggle-lock {
+  opacity: 1;
+}
+
+/* Focus ring for accessibility */
+.ck-toggle input:focus-visible + .ck-toggle-track {
+  outline: 2px solid #ff2d6b;
+  outline-offset: 3px;
+}
+
+/* ── Footer note ── */
+.ck-modal-note {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem;
+  color: #5a5a72;
+  line-height: 1.6;
+  padding: 4px 32px 0;
+  margin-top: 6px;
+}
+
+/* ── Legal links row ── */
+.ck-modal-links {
+  padding: 18px 32px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.74rem;
+  color: #5a5a72;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+
+.ck-modal-links a {
+  color: #8c8ca0;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.ck-modal-links a:hover {
+  color: #ff2d6b;
+}
+
+.ck-modal-links span {
+  color: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Modal Footer (buttons) ── */
+.ck-modal-footer {
+  padding: 18px 32px 32px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ck-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 150px;
+  padding: 14px 18px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  line-height: 1;
+}
+
+.ck-btn-primary {
+  background: #ff2d6b;
+  color: #ffffff;
+  order: 3;
+}
+
+.ck-btn-primary:hover {
+  background: #ff4d82;
+  box-shadow: 0 0 44px rgba(255, 45, 107, 0.45);
+  transform: translateY(-1px);
+}
+
+.ck-btn-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  order: 2;
+}
+
+.ck-btn-secondary:hover {
+  border-color: rgba(255, 45, 107, 0.55);
+  background: rgba(255, 45, 107, 0.07);
+  color: #ff2d6b;
+  box-shadow: 0 0 28px rgba(255, 45, 107, 0.16);
+}
+
+.ck-btn-ghost {
+  background: transparent;
+  color: #a8a8b8;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  order: 1;
+}
+
+.ck-btn-ghost:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ════════════════════════════════════════════
+   FOOTER LINK — Cookie Preferences trigger
+════════════════════════════════════════════ */
+.ck-footer-link {
+  color: inherit;
+  cursor: pointer !important;
+  text-decoration: none;
+  transition: color 0.2s;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  display: inline;
+  vertical-align: baseline;
+}
+
+.footer-bottom .ck-footer-link:hover,
+.footer-bottom-links .ck-footer-link:hover,
+.foot-legal-links .ck-footer-link:hover,
+.foot-legal .ck-footer-link:hover,
+.ind-foot .ck-footer-link:hover,
+.page-foot .ck-footer-link:hover {
+  color: #ff2d6b;
+}
+
+.footer-col .ck-footer-link {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: #a8a8b8;
+  padding: 2px 0;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.footer-col .ck-footer-link:hover {
+  color: #ff2d6b;
+}
+
+.foot-legal .ck-footer-link {
+  font-size: .72rem;
+  color: #5a5a72;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.foot-legal .ck-footer-link:hover {
+  color: #ff2d6b;
+}
+
+.foot-legal-links .ck-footer-link {
+  font-size: .75rem;
+  color: rgba(255,255,255,.35);
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+.foot-legal-links .ck-footer-link:hover {
+  color: #ff2d6b;
+}
+
+/* ════════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════════ */
+@keyframes ck-borderGlow {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 0.85; }
+}
+
+@keyframes ck-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+/* ════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════ */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .ck-modal {
+    max-width: 92vw;
+  }
+
+  .ck-modal-header {
+    padding: 26px 24px 18px;
+  }
+
+  .ck-modal-body {
+    padding: 20px 24px 4px;
+  }
+
+  .ck-modal-footer {
+    padding: 16px 24px 26px;
+  }
+
+  .ck-modal-links {
+    padding: 16px 24px 0;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+
+  .ck-modal-note {
+    padding: 4px 24px 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .ck-modal-overlay {
+    padding: 14px;
+    align-items: flex-end;
+  }
+
+  .ck-modal {
+    max-height: 92vh;
+    border-radius: 24px 24px 24px 24px;
+  }
+
+  .ck-modal-header {
+    padding: 22px 18px 16px;
+  }
+
+  .ck-modal-title {
+    font-size: 1.2rem;
+  }
+
+  .ck-modal-emoji {
+    font-size: 1.15rem;
+  }
+
+  .ck-modal-body {
+    padding: 16px 18px 4px;
+  }
+
+  .ck-modal-intro {
+    font-size: 0.79rem;
+  }
+
+  .ck-category {
+    padding: 16px 16px;
+  }
+
+  .ck-modal-footer {
+    padding: 14px 18px 22px;
+    flex-direction: column;
+  }
+
+  .ck-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ck-modal-links {
+    padding: 14px 18px 0;
+    margin-top: 14px;
+    padding-top: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ck-modal-note {
+    padding: 4px 18px 0;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .ck-modal-overlay,
+  .ck-modal,
+  .ck-modal::before,
+  .ck-btn,
+  .ck-toggle-track,
+  .ck-toggle-track::before,
+  .ck-modal-close,
+  .ck-category {
+    transition: none !important;
+    animation: none !important;
+  }
+}

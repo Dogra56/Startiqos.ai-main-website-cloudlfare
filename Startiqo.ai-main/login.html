@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in to StartiqosAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&amp;family=Outfit:wght@300;400;500&amp;family=Orbitron:wght@600;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:          #04040a;
+      --ink-2:        #08080f;
+      --rose:         #ff2d6b;
+      --rose-fade:    rgba(255, 45, 107, 0.08);
+      --white:        #ffffff;
+      --silver:       #a8a8b8;
+      --mist-line:    rgba(255, 255, 255, 0.06);
+    }
+    body { 
+        font-family: 'Outfit', sans-serif; 
+        background: var(--ink);
+    }
+    .glass-card {
+      background: rgba(15, 15, 28, 0.75);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--mist-line);
+    }
+    .input-field {
+        background: var(--ink-2);
+        border: 1px solid var(--mist-line);
+        color: var(--white);
+        transition: border-color 0.3s;
+    }
+    .input-field:focus {
+        border-color: var(--rose);
+        outline: none;
+    }
+    .btn-cta {
+        background: var(--rose);
+        color: var(--white);
+        transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-cta:hover {
+        box-shadow: 0 0 60px rgba(255, 45, 107, 0.35);
+    }
+    .watermark-s {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 300px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.02);
+      line-height: 1;
+      pointer-events: none;
+      font-family: 'Orbitron', monospace;
+    }
+  </style>
+  <!-- Cookie Consent -->
+  <link rel="stylesheet" href="cookie-consent.css" />
+</head>
+<body class="min-h-screen flex items-center justify-center p-2">
+  <div class="w-[980px] h-[640px] glass-card rounded-[32px] overflow-hidden flex text-white">
+    <!-- Left Side -->
+    <div class="w-[55%] p-10 flex flex-col">
+      <div class="flex items-center gap-2 mb-6 font-[Orbitron]">
+        <div class="bg-[var(--rose)] text-white w-7 h-7 rounded-sm flex items-center justify-center font-bold text-xs">S</div>
+        <span class="font-bold text-base">StartiqosAI</span>
+      </div>
+
+      <h1 class="text-[2.2rem] font-[Playfair_Display] font-bold mb-6">Sign in</h1>
+
+      <form class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-[var(--silver)] mb-1">Email Address</label>
+          <input type="email" placeholder="Johndoe@gmail.com" class="input-field w-full px-3 py-2.5 rounded-lg text-sm placeholder:text-gray-600" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-[var(--silver)] mb-1">Password</label>
+          <input type="password" placeholder="••••••" class="input-field w-full px-3 py-2.5 rounded-lg text-sm placeholder:text-gray-600" />
+        </div>
+        <div class="flex items-center gap-1.5 text-sm">
+          <input type="checkbox" id="remember" class="w-3.5 h-3.5 border-gray-700 bg-transparent rounded" />
+          <label for="remember" class="text-[var(--silver)]">Remember me</label>
+        </div>
+        <button class="btn-cta w-full py-2.5 rounded-lg font-semibold text-sm uppercase tracking-wider">Sign in</button>
+      </form>
+
+      <p class="text-sm text-[var(--silver)] mt-4">Don't have an account? <span class="font-bold text-[var(--rose)] cursor-pointer">Sign up</span></p>
+      <p class="text-sm font-bold mt-1 cursor-pointer">Forgot Password</p>
+
+      <div class="flex gap-2 mt-auto pt-4">
+        <!-- Socials placeholder kept for structure, styled to match -->
+        <a href="#" class="w-9 h-9 border border-[var(--mist-line)] rounded-full flex items-center justify-center text-[var(--silver)] hover:border-[var(--rose)] hover:text-[var(--rose)]"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M12.545,10.239v3.821h5.445c-0.712,2.315-2.647,3.972-5.445,3.972c-3.332,0-6.033-2.701-6.033-6.032s2.701-6.032,6.033-6.032c1.498,0,2.866,0.549,3.921,1.453l2.814-2.814C17.503,2.988,15.139,2,12.545,2C7.021,2,2.543,6.477,2.543,12s4.478,10,10.002,10c8.396,0,10.249-7.85,9.426-11.748L12.545,10.239z"/></svg></a>
+        <a href="#" class="w-9 h-9 border border-[var(--mist-line)] rounded-full flex items-center justify-center text-[var(--silver)] hover:border-[var(--rose)] hover:text-[var(--rose)]"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M12,2.001c-5.523,0-10,4.477-10,10c0,4.42,2.865,8.166,6.839,9.489c0.5,0.092,0.682-0.217,0.682-0.482c0-0.237-0.008-0.866-0.013-1.7c-2.782,0.605-3.369-1.343-3.369-1.343c-0.454-1.155-1.11-1.462-1.11-1.462c-0.908-0.62,0.069-0.608,0.069-0.608c1.003,0.071,1.531,1.03,1.531,1.03c0.892,1.529,2.341,1.087,2.91,0.832c0.092-0.647,0.35-1.088,0.636-1.338c-2.22-0.253-4.555-1.11-4.555-4.943c0-1.091,0.39-1.984,1.029-2.683c-0.103-0.253-0.446-1.27,0.098-2.647c0,0,0.84-0.269,2.75,1.026c0.795-0.222,1.649-0.333,2.499-0.337c0.85,0.004,1.705,0.115,2.499,0.337c1.909-1.295,2.747-1.026,2.747-1.026c0.546,1.377,0.203,2.394,0.1,2.647c0.64,0.699,1.026,1.592,1.026,2.683c0,3.843-2.339,4.687-4.566,4.935c0.359,0.307,0.679,0.917,0.679,1.852c0,1.335-0.012,2.415-0.012,2.741c0,0.266,0.18,0.577,0.686,0.479c3.971-1.325,6.836-5.069,6.836-9.489C22,6.478,17.523,2.001,12,2.001z"/></svg></a>
+        <a href="#" class="w-9 h-9 border border-[var(--mist-line)] rounded-full flex items-center justify-center text-[var(--silver)] hover:border-[var(--rose)] hover:text-[var(--rose)]"><svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="currentColor" d="M22.676,0H1.323C0.593,0,0,0.593,0,1.323v21.353C0,23.407,0.593,24,1.323,24h11.494v-9.294H9.676v-3.626h3.141V8.131c0-3.111,1.903-4.806,4.673-4.806c1.328,0,2.468,0.099,2.8,0.143v3.247l-1.921,0.001c-1.509,0-1.802,0.718-1.802,1.771v2.316h3.585l-0.467,3.626h-3.118V24h6.126C23.407,24,24,23.407,24,22.676V1.323C24,0.593,23.407,0,22.676,0z"/></svg></a>
+      </div>
+    </div>
+
+    <!-- Right Side -->
+    <div class="w-[45%] bg-[var(--ink-2)] p-10 flex flex-col justify-center relative overflow-hidden border-l border-[var(--mist-line)]">
+      <div class="watermark-s">S</div>
+      <div class="text-xs mb-2 font-[Orbitron] text-[var(--rose)]">StartiqosAI</div>
+      <h2 class="text-[2.2rem] font-[Playfair_Display] font-bold mb-5 leading-tight">Welcome to<br />StartiqosAI</h2>
+      <p class="text-[var(--silver)] text-sm leading-relaxed max-w-[300px]">
+        StartiqosAI helps developers to build organised and well coded dashboards full of beautiful and rich modules. Join us and start building your application today.
+      </p>
+      <p class="text-xs mt-12 text-[var(--silver)]">More than 17k people joined us, it's your turn</p>
+      
+      <div class="mt-4 bg-[var(--ink)] p-5 rounded-2xl w-[360px] border border-[var(--mist-line)]">
+        <h3 class="font-bold text-sm mb-1">Get your right job and right place apply now</h3>
+        <p class="text-[var(--silver)] text-xs mb-3">Be among the first founders to experience the easiest way to start run a business.</p>
+        <div class="flex items-center gap-2">
+          <div class="flex -space-x-1.5">
+            <div class="w-5 h-5 rounded-full bg-zinc-800 border border-[var(--ink)]"></div>
+            <div class="w-5 h-5 rounded-full bg-zinc-700 border border-[var(--ink)]"></div>
+            <div class="w-5 h-5 rounded-full bg-zinc-600 border border-[var(--ink)]"></div>
+          </div>
+          <span class="text-[10px] text-[var(--silver)]">+2</span>
+        </div>
+      </div>
+      <div class="absolute bottom-6 right-6 w-2 h-2 rounded-full bg-[var(--rose)] shadow-[0_0_10px_var(--rose)]"></div>
+    </div>
+  </div>
+  <!-- Cookie Consent System -->
+  <script src="cookie-consent.js"></script>
+</body>
+</html>
